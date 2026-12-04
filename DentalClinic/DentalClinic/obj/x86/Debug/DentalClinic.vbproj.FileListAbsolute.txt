@@ -1,0 +1,13 @@
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\bin\Debug\DentalClinic.exe.config
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\bin\Debug\DentalClinic.exe
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\bin\Debug\DentalClinic.pdb
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\bin\Debug\DentalClinic.xml
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\bin\Debug\Guna.UI2.dll
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\bin\Debug\Guna.UI2.xml
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\obj\x86\Debug\DentalClinic.vbprojResolveAssemblyReference.cache
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\obj\x86\Debug\DentalClinic.Resources.resources
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\obj\x86\Debug\DentalClinic.vbproj.GenerateResource.Cache
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\obj\x86\Debug\DentalClinic.exe
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\obj\x86\Debug\DentalClinic.xml
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\obj\x86\Debug\DentalClinic.pdb
+C:\Users\User Admin\OneDrive\Desktop\RANCE\DentalClinic\DentalClinic\obj\x86\Debug\DentalClinic.LoginForm.resources

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student LAN Setup</title>
+<style>
+  body { margin: 0; background: #f0f8ff; color: #0f2841; font: 16px/1.5 "Segoe UI", sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { margin: 0 0 4px; font-size: 30px; font-weight: 600; }
+  h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; color: #075985; }
+  p { margin: 0 0 12px; }
+  a { color: #0067b8; }
+  section { margin-top: 24px; padding: 22px 24px; background: #fff; border-radius: 12px; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 10px; padding: 0; list-style: none; }
+  .flow li { position: relative; padding: 5px 14px; background: #e0f2fe; border-radius: 8px; font-weight: 600; color: #075985; }
+  .flow li + li::before { content: "\2192"; position: absolute; left: -24px; color: #4c637a; font-weight: 400; }
+  .flow li + li { margin-left: 18px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { padding: 10px 12px 10px 0; border-top: 1px solid #c4daee; text-align: left; vertical-align: top; }
+  thead th { border-top: 0; font-size: 14px; color: #4c637a; font-weight: 600; }
+  .steps td:first-child { width: 22px; font-weight: 600; color: #0067b8; }
+  .steps td:nth-child(2), .roles th[scope=row] { width: 150px; font-weight: 600; }
+  h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; }
+  ul.notes { margin: 0; padding-left: 20px; }
+  ul.notes li { margin-bottom: 5px; }
+
+  @media print {
+    body { background: #fff; font-size: 12px; line-height: 1.4; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; margin-bottom: 6px; }
+    h3 { font-size: 13px; margin-top: 10px; }
+    thead th { font-size: 12px; }
+    th, td { padding-top: 5px; padding-bottom: 5px; }
+    ul.notes li { margin-bottom: 2px; }
+    
+    main { max-width: none; padding: 0; }
+    section { padding: 0; margin-top: 16px; }
+    nav { display: none; }
+    tr, .flow, ul.notes li { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Student LAN Setup</h1>
+  <p>Two PCs joined by one crossover cable. The server keeps the students, and the client adds and shows them.</p>
+
+  <section>
+    <h2>Setup, in this order</h2>
+    <ol class="flow"><li>Cable</li><li>Server</li><li>Client</li></ol>
+    <table class="steps">
+      <thead><tr><th></th><th>Which PC</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Both</td><td>Copy the whole <b>LanBaseProject</b> folder to each PC. Connect the cable and turn both PCs on.</td></tr>
+        <tr><td>2</td><td>Server</td><td>Open SSMS and click <b>New Query</b>. Paste everything from <b>Server\StudentDatabase.sql</b> and click <b>Execute</b>.</td></tr>
+        <tr><td>3</td><td>Server</td><td>Double-click <b>Server\Setup-Server.cmd</b> and choose a database password. Wait for "The server is ready".</td></tr>
+        <tr><td>4</td><td>Client</td><td>Double-click <b>Client\Setup-Client.cmd</b>. Wait for "The client can reach the server".</td></tr>
+        <tr><td>5</td><td>Client</td><td>Open <b>Client\StudentLAN\StudentLAN.sln</b> in VB 2010. Type the password in <b>Connection.vb</b> (see below) and press <b>F5</b>.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px">Windows asks for permission when a setup file starts. Click <b>Yes</b>.</p>
+  </section>
+
+  <section>
+    <h2>Where to configure</h2>
+    <p>In VB 2010, open <b>Modules</b>, then <b>Connection.vb</b>. The settings are at the top, under CONFIGURE HERE. Normally you change only the password.</p>
+    <table class="roles">
+      <tbody>
+        <tr><th scope="row">DatabasePassword</th><td>The password you chose in step 3, between the quotes: <b>"yourpassword"</b></td></tr>
+        <tr><th scope="row">ServerIP</th><td>192.168.10.200, the server PC. The client PC is 192.168.10.201.</td></tr>
+        <tr><th scope="row">ServerPort</th><td>1433</td></tr>
+        <tr><th scope="row">DatabaseName</th><td>StudentDB</td></tr>
+        <tr><th scope="row">DatabaseUser</th><td>student_app</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Test it</h2>
+    <ul class="notes">
+      <li>On the client, choose a photo, fill in the boxes and click <b>Register</b>.</li>
+      <li>To see the list on the server too, do step 5 there with the same password. Click <b>Refresh</b> after the client adds a student.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>If something goes wrong</h2>
+    <table class="roles">
+      <tbody>
+        <tr><th scope="row">No cable found</th><td>Check both ends of the cable, and that both PCs are on.</td></tr>
+        <tr><th scope="row">Server cannot be reached</th><td>Run Setup-Server on the server, then Setup-Client on the client.</td></tr>
+        <tr><th scope="row">Login refused</th><td>The password in Connection.vb is different. To choose a new one, run Setup-Server again.</td></tr>
+        <tr><th scope="row">Port 1433 is in use</th><td>The server has two SQL Servers. Run StudentDatabase.sql in the one that already uses the port.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>When you are finished</h2>
+    <p style="margin:0">The cable port has no internet while this is set up. Double-click <b>Undo-Network.cmd</b> on each PC to put it back. Your students stay saved.</p>
+  </section>
+</main>
+</body>
+</html>

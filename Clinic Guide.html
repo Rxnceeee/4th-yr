@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Clinic Guide</title>
+<style>
+  body { margin: 0; background: #f0f8ff; color: #0f2841; font: 16px/1.5 "Segoe UI", sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { margin: 0 0 4px; font-size: 30px; font-weight: 600; }
+  h2 { margin: 0 0 12px; font-size: 22px; font-weight: 600; color: #075985; }
+  p { margin: 0 0 12px; }
+  a { color: #0067b8; }
+  section { margin-top: 24px; padding: 22px 24px; background: #fff; border-radius: 12px; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 10px; padding: 0; list-style: none; }
+  .flow li { position: relative; padding: 5px 14px; background: #e0f2fe; border-radius: 8px; font-weight: 600; color: #075985; }
+  .flow li + li::before { content: "\2192"; position: absolute; left: -24px; color: #4c637a; font-weight: 400; }
+  .flow li + li { margin-left: 18px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { padding: 10px 12px 10px 0; border-top: 1px solid #c4daee; text-align: left; vertical-align: top; }
+  thead th { border-top: 0; font-size: 14px; color: #4c637a; font-weight: 600; }
+  .steps td:first-child { width: 22px; font-weight: 600; color: #0067b8; }
+  .steps td:nth-child(2), .roles th[scope=row] { width: 125px; font-weight: 600; }
+  h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; }
+  ul.notes { margin: 0; padding-left: 20px; }
+  ul.notes li { margin-bottom: 5px; }
+
+  @media print {
+    body { background: #fff; font-size: 12px; line-height: 1.4; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 18px; margin-bottom: 6px; }
+    h3 { font-size: 13px; margin-top: 10px; }
+    thead th { font-size: 12px; }
+    th, td { padding-top: 5px; padding-bottom: 5px; }
+    ul.notes li { margin-bottom: 2px; }
+    #counter { break-before: page; }
+    main { max-width: none; padding: 0; }
+    section { padding: 0; margin-top: 16px; }
+    nav { display: none; }
+    tr, .flow, ul.notes li { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dental Clinic Guide</h1>
+  <p>How patients, inventory and counter sales move through the program. Words in <b>bold</b> are the pages and buttons to click.</p>
+  <nav><a href="#patient">Patient visit</a> &nbsp; <a href="#inventory">Inventory</a> &nbsp; <a href="#counter">Counter sales</a> &nbsp; <a href="#discounts">Discounts</a> &nbsp; <a href="#roles">Who can do what</a></nav>
+
+  <section id="patient">
+    <h2>Patient visit</h2>
+    <ol class="flow"><li>Waiting</li><li>In treatment</li><li>For billing</li><li>Done</li></ol>
+    <table class="steps">
+      <thead><tr><th></th><th>Who</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Staff or admin</td><td>New patient? Open <b>Patients</b>, fill in the details and click <b>Add patient</b>.</td></tr>
+        <tr><td>2</td><td>Staff or admin</td><td>Open <b>Queue</b>, find the patient, choose the consultation or treatment, and click <b>Add to queue</b>. The patient gets a queue number.<br>Patients with a login can also book by themselves in <b>My bookings</b>.</td></tr>
+        <tr><td>3</td><td>Dentist</td><td>Open <b>My patient</b> and click <b>Start taking patients</b>. The first patient in line appears.</td></tr>
+        <tr><td>4</td><td>Dentist</td><td>Treat the patient. Add any extra service, and write the notes in <b>History and files</b>.</td></tr>
+        <tr><td>5</td><td>Dentist</td><td>Click <b>Treatment done</b>. The patient goes to billing, and the next one in line appears.</td></tr>
+        <tr><td>6</td><td>Staff or admin</td><td>Open <b>Billing</b>, click the patient, check the discount, collect the payment and click <b>Mark as paid</b>.</td></tr>
+      </tbody>
+    </table>
+    <h3>Good to know</h3>
+    <ul class="notes">
+      <li>A wrong service can be removed only while the patient is <b>Waiting</b>. Add the right one first, then remove the wrong one.</li>
+      <li>Once the patient is in billing, only an admin can add a service.</li>
+      <li>Patient did not come? Use <b>Cancel visit</b> in Queue while they are waiting, or <b>Patient not here</b> if the dentist already has them.</li>
+      <li>With more than one dentist, whoever is free gets the next patient. <b>Pause new patients</b> stops this during a break.</li>
+    </ul>
+  </section>
+
+  <section id="inventory">
+    <h2>Inventory</h2>
+    <ol class="flow"><li>Stock in</li><li>In stock</li><li>Used or sold</li></ol>
+    <ol class="flow"><li>Past its expiry date</li><li>Expired items</li><li>Deleted by admin</li></ol>
+    <table class="steps">
+      <thead><tr><th></th><th>Who</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Staff or admin</td><td>Open <b>Inventory</b> and add the item: name, type, location code, unit, and the level for the low stock alert.</td></tr>
+        <tr><td>2</td><td>Staff or admin</td><td>When items arrive, click the item, then <b>Stock in / stock out</b>. Enter the quantity and expiry date, and click <b>Add stock</b>.</td></tr>
+        <tr><td>3</td><td>Staff or admin</td><td>When items are used in the clinic, open the same window, enter the quantity and click <b>Take out</b>.</td></tr>
+        <tr><td>4</td><td>Staff or admin</td><td>Check the number beside <b>Inventory</b> in the menu. It counts the items that are low, expired, or expiring within 30 days.</td></tr>
+        <tr><td>5</td><td>Admin</td><td>Open <b>Expired items</b>, click the item and click <b>Delete expired</b>.</td></tr>
+      </tbody>
+    </table>
+    <h3>Item types</h3>
+    <ul class="notes">
+      <li><b>Consumable:</b> used up in the clinic, such as gloves and syringes.</li>
+      <li><b>Equipment:</b> hardware, such as a dental chair.</li>
+      <li><b>Retail:</b> sold at the counter, such as toothbrushes. It needs a price.</li>
+    </ul>
+    <h3>Good to know</h3>
+    <ul class="notes">
+      <li>Treatments do not take supplies out of the inventory. Record used gloves, syringes and so on with step 3.</li>
+      <li>Expired stock moves to <b>Expired items</b> by itself. It cannot be used or sold.</li>
+    </ul>
+  </section>
+
+  <section id="counter">
+    <h2>Counter sales</h2>
+    <p>For selling Retail items to anyone. The buyer's name is not needed.</p>
+    <table class="steps">
+      <thead><tr><th></th><th>Who</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Staff or admin</td><td>Open <b>Counter sales</b>. Set the quantity, then click the item. Repeat for each item.</td></tr>
+        <tr><td>2</td><td>Staff or admin</td><td>Choose a discount if there is one, and enter the ID number or coupon code.</td></tr>
+        <tr><td>3</td><td>Staff or admin</td><td>Enter the cash received. The program shows the change.</td></tr>
+        <tr><td>4</td><td>Staff or admin</td><td>Click <b>Pay and show receipt</b>, then <b>Print receipt</b>.</td></tr>
+      </tbody>
+    </table>
+    <h3>Good to know</h3>
+    <ul class="notes">
+      <li>The items leave the inventory as soon as the sale is paid. Stock that expires first is sold first.</li>
+      <li>Check the items before you click Pay. A paid sale cannot be cancelled in the program.</li>
+      <li>To print a receipt again, choose <b>Past sales</b> at the top right and click the sale.</li>
+    </ul>
+  </section>
+
+  <section id="discounts">
+    <h2>Discounts</h2>
+    <p>Only one discount can be used on each bill or sale.</p>
+    <ul class="notes">
+      <li><b>Senior, 20%:</b> for age 60 and up, with an ID number. Billing chooses it by itself. At the counter, check the age on the ID.</li>
+      <li><b>PWD, 20%:</b> with an ID number.</li>
+      <li><b>Coupon or sale:</b> made by the admin in <b>Discounts</b>. Some need a minimum spend or have an end date.</li>
+    </ul>
+  </section>
+
+  <section id="roles">
+    <h2>Who can do what</h2>
+    <table class="roles">
+      <tbody>
+        <tr><th scope="row">Admin</th><td>Queue, patients, billing, counter sales and inventory. Only the admin manages users, service prices and discounts, and deletes expired items.</td></tr>
+        <tr><th scope="row">Staff</th><td>Queue, patients, billing, counter sales and inventory.</td></tr>
+        <tr><th scope="row">Dentist</th><td>My patient and the queue. Can read patient details and write their history.</td></tr>
+        <tr><th scope="row">Patient</th><td>Their own profile, history, PDF files and bookings.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

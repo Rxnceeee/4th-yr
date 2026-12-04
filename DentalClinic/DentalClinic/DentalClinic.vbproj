@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{25A11C9F-C22A-4AAD-9A22-00DEEE8459F9}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>DentalClinic.My.MyApplication</StartupObject>
+    <RootNamespace>DentalClinic</RootNamespace>
+    <AssemblyName>DentalClinic</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>DentalClinic.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>DentalClinic.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Guna.UI2">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\Guna.UI2.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Core\Global.vb" />
+    <Compile Include="Core\Db.vb" />
+    <Compile Include="Core\Passwords.vb" />
+    <Compile Include="Core\ConnectionForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Core\ConnectionForm.Designer.vb">
+      <DependentUpon>ConnectionForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Users\UserRepository.vb" />
+    <Compile Include="Modules\Users\LoginForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Users\LoginForm.Designer.vb">
+      <DependentUpon>LoginForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Users\UsersPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Users\UsersPage.Designer.vb">
+      <DependentUpon>UsersPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\PatientRepository.vb" />
+    <Compile Include="Modules\Patients\PatientsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\PatientsPage.Designer.vb">
+      <DependentUpon>PatientsPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\PatientLoginForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\PatientLoginForm.Designer.vb">
+      <DependentUpon>PatientLoginForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\HistoryRepository.vb" />
+    <Compile Include="Modules\Patients\HistoryForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\HistoryForm.Designer.vb">
+      <DependentUpon>HistoryForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Queue\QueueRepository.vb" />
+    <Compile Include="Modules\Queue\QueuePage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Queue\QueuePage.Designer.vb">
+      <DependentUpon>QueuePage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Queue\BookingPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Queue\BookingPage.Designer.vb">
+      <DependentUpon>BookingPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Billing\BillingRepository.vb" />
+    <Compile Include="Modules\Billing\BillingPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Billing\BillingPage.Designer.vb">
+      <DependentUpon>BillingPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Billing\ServicesPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Billing\ServicesPage.Designer.vb">
+      <DependentUpon>ServicesPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Discounts\DiscountRepository.vb" />
+    <Compile Include="Modules\Discounts\DiscountsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Discounts\DiscountsPage.Designer.vb">
+      <DependentUpon>DiscountsPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\ProfilePage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Patients\ProfilePage.Designer.vb">
+      <DependentUpon>ProfilePage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Queue\VisitRepository.vb" />
+    <Compile Include="Modules\Queue\TreatmentPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Queue\TreatmentPage.Designer.vb">
+      <DependentUpon>TreatmentPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Inventory\InventoryRepository.vb" />
+    <Compile Include="Modules\Inventory\InventoryPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Inventory\InventoryPage.Designer.vb">
+      <DependentUpon>InventoryPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Inventory\StockForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Inventory\StockForm.Designer.vb">
+      <DependentUpon>StockForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Core\GridSearch.vb" />
+    <Compile Include="Modules\Counter\SalesRepository.vb" />
+    <Compile Include="Modules\Counter\Receipt.vb" />
+    <Compile Include="Modules\Counter\CounterPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Counter\CounterPage.Designer.vb">
+      <DependentUpon>CounterPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Modules\Counter\ReceiptForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Counter\ReceiptForm.Designer.vb">
+      <DependentUpon>ReceiptForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Inventory\ExpiredForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Inventory\ExpiredForm.Designer.vb">
+      <DependentUpon>ExpiredForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Modules\Users\LoginForm.resx">
+      <DependentUpon>LoginForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Database.sql" />
+    <None Include="app.config" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
