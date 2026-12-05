@@ -168,6 +168,9 @@ Partial Class ServicesPage
         Me.btnSave.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnSave.ForeColor = System.Drawing.Color.White
         Me.btnSave.Location = New System.Drawing.Point(20, 260)
+        Me.btnSave.Image = Global.DentalClinic.My.Resources.Resources.icon_save_white
+        Me.btnSave.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_save_gray
+        Me.btnSave.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(254, 40)
         Me.btnSave.TabIndex = 9
@@ -183,6 +186,9 @@ Partial Class ServicesPage
         Me.btnClear.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnClear.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnClear.Location = New System.Drawing.Point(20, 310)
+        Me.btnClear.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_azure
+        Me.btnClear.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_gray
+        Me.btnClear.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(254, 38)
         Me.btnClear.TabIndex = 10

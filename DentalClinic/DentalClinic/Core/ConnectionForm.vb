@@ -2,6 +2,7 @@
 Public Class ConnectionForm
 
     Private Sub ConnectionForm_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        PasswordEye.Add(txtPassword)
         txtServer.Text = ServerName
         txtUser.Text = SqlUser
     End Sub

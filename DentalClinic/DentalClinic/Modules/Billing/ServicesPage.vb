@@ -54,6 +54,7 @@ Public Class ServicesPage
         numPrice.Value = CDec(row.Cells("Price").Value)
         lblMode.Text = "Edit service"
         btnSave.Text = "Save changes"
+        Look.EditStyle(btnSave)
     End Sub
 
     Private Sub ClearForm()
@@ -63,6 +64,7 @@ Public Class ServicesPage
         numPrice.Value = 0
         lblMode.Text = "Add a service"
         btnSave.Text = "Add service"
+        Look.AddStyle(btnSave)
         dgvServices.ClearSelection()
     End Sub
 

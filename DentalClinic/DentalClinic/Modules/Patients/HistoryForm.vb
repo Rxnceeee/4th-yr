@@ -8,6 +8,9 @@ Public Class HistoryForm
     Public PatientId As Integer
 
     Private Sub HistoryForm_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+
+        Look.AddStyle(btnSave)
+        Look.AddStyle(btnAddFile, True)
         btnDeleteRecord.Visible = (CurrentRole = "Admin")
         btnDeleteFile.Visible = (CurrentRole = "Admin")
         If CurrentRole = "Staff" Then UseFullWidth()

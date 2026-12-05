@@ -131,6 +131,9 @@ Partial Class Form1
         Me.btnPhoto.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnPhoto.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnPhoto.Location = New System.Drawing.Point(130, 74)
+        Me.btnPhoto.Image = Global.StudentLAN.My.Resources.Resources.icon_camera_azure
+        Me.btnPhoto.DisabledState.Image = Global.StudentLAN.My.Resources.Resources.icon_camera_gray
+        Me.btnPhoto.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnPhoto.Name = "btnPhoto"
         Me.btnPhoto.Size = New System.Drawing.Size(170, 36)
         Me.btnPhoto.TabIndex = 5
@@ -326,6 +329,9 @@ Partial Class Form1
         Me.btnRegister.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnRegister.ForeColor = System.Drawing.Color.White
         Me.btnRegister.Location = New System.Drawing.Point(20, 480)
+        Me.btnRegister.Image = Global.StudentLAN.My.Resources.Resources.icon_addperson_white
+        Me.btnRegister.DisabledState.Image = Global.StudentLAN.My.Resources.Resources.icon_addperson_gray
+        Me.btnRegister.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnRegister.Name = "btnRegister"
         Me.btnRegister.Size = New System.Drawing.Size(280, 44)
         Me.btnRegister.TabIndex = 20
@@ -352,6 +358,9 @@ Partial Class Form1
         Me.btnRefresh.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnRefresh.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnRefresh.Location = New System.Drawing.Point(976, 84)
+        Me.btnRefresh.Image = Global.StudentLAN.My.Resources.Resources.icon_refresh_azure
+        Me.btnRefresh.DisabledState.Image = Global.StudentLAN.My.Resources.Resources.icon_refresh_gray
+        Me.btnRefresh.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnRefresh.Name = "btnRefresh"
         Me.btnRefresh.Size = New System.Drawing.Size(120, 36)
         Me.btnRefresh.TabIndex = 22

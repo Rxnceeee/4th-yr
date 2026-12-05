@@ -141,6 +141,9 @@ Partial Class BookingPage
         Me.btnBook.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnBook.ForeColor = System.Drawing.Color.White
         Me.btnBook.Location = New System.Drawing.Point(20, 190)
+        Me.btnBook.Image = Global.DentalClinic.My.Resources.Resources.icon_calendar_white
+        Me.btnBook.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_calendar_gray
+        Me.btnBook.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnBook.Name = "btnBook"
         Me.btnBook.Size = New System.Drawing.Size(254, 40)
         Me.btnBook.TabIndex = 7
@@ -210,6 +213,9 @@ Partial Class BookingPage
         Me.btnCancel.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnCancel.ForeColor = System.Drawing.Color.White
         Me.btnCancel.Location = New System.Drawing.Point(338, 698)
+        Me.btnCancel.Image = Global.DentalClinic.My.Resources.Resources.icon_cancel_white
+        Me.btnCancel.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_cancel_gray
+        Me.btnCancel.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(200, 38)
         Me.btnCancel.TabIndex = 11

@@ -31,13 +31,23 @@ Module BillingRepository
         Return CDec(Db.GetTable("SELECT ISNULL(SUM(Subtotal), 0) FROM (SELECT Subtotal, PaidAt FROM Bills UNION ALL SELECT Subtotal, SoldAt FROM Sales) s WHERE PaidAt >= DATEADD(YEAR, -1, GETDATE())").Rows(0)(0))
     End Function
 
+    Public Function GetBill(ByVal billId As Integer) As DataRow
+        Return Db.GetTable("SELECT b.*, p.FullName, u.FullName AS PaidBy FROM Bills b JOIN QueueEntries q ON q.QueueID = b.QueueID " & _
+            "JOIN Patients p ON p.PatientID = q.PatientID JOIN Users u ON u.UserID = b.UserID WHERE b.BillID = @id", New SqlParameter("@id", billId)).Rows(0)
+    End Function
+
+    ' The same columns as a bill being made, so the same list shows both.
+    Public Function GetBillItems(ByVal billId As Integer) As DataTable
+        Return Db.GetTable("SELECT ServiceID, ServiceName, Price FROM BillItems WHERE BillID = @id ORDER BY BillItemID", New SqlParameter("@id", billId))
+    End Function
+
     Public Function GetPaid() As DataTable
         Return Db.GetTable("SELECT TOP 500 b.BillID, b.PaidAt, p.FullName, b.Subtotal, b.DiscountKind, b.DiscountAmount, b.Total " & _
             "FROM Bills b JOIN QueueEntries q ON q.QueueID = b.QueueID JOIN Patients p ON p.PatientID = q.PatientID ORDER BY b.BillID DESC")
     End Function
 
-    ' Saves the bill and finishes the visit. Either everything is saved or nothing is.
-    Public Sub Pay(ByVal queueId As Integer, ByVal items As DataTable, ByVal discount As Discount)
+    ' Saves the bill and finishes the visit, and returns the bill number. Either everything is saved or nothing is.
+    Public Function Pay(ByVal queueId As Integer, ByVal items As DataTable, ByVal discount As Discount, ByVal cash As Decimal) As Integer
         Dim subtotal As Decimal = SumOf(items)
         Dim amount As Decimal = discount.AmountFor(subtotal)
         Dim args As New List(Of SqlParameter)
@@ -57,17 +67,21 @@ Module BillingRepository
         args.Add(New SqlParameter("@percent", discount.Percent))
         args.Add(New SqlParameter("@amount", amount))
         args.Add(New SqlParameter("@total", subtotal - amount))
+        args.Add(New SqlParameter("@cash", cash))
+        args.Add(New SqlParameter("@stub", discount.StubId))
         args.Add(New SqlParameter("@user", CurrentUserId))
 
-        Db.Execute("SET XACT_ABORT ON; BEGIN TRAN; " & _
+        Return CInt(Db.GetTable("SET NOCOUNT ON; SET XACT_ABORT ON; BEGIN TRAN; " & _
             "UPDATE QueueEntries SET Status = 'Done' WHERE QueueID = @queue AND Status = 'For billing'; " & _
             "IF @@ROWCOUNT = 0 BEGIN ROLLBACK; THROW 50001, 'This visit was already paid.', 1; END; " & _
             "DECLARE @bill INT; " & _
-            "INSERT INTO Bills (QueueID, Subtotal, DiscountKind, DiscountID, Reference, DiscountPercent, DiscountAmount, Total, UserID) " & _
-            "VALUES (@queue, @subtotal, @kind, NULLIF(@discountId, 0), @reference, @percent, @amount, @total, @user); " & _
+            "INSERT INTO Bills (QueueID, Subtotal, DiscountKind, DiscountID, Reference, DiscountPercent, DiscountAmount, Total, Cash, UserID) " & _
+            "VALUES (@queue, @subtotal, @kind, NULLIF(@discountId, 0), @reference, @percent, @amount, @total, @cash, @user); " & _
             "SET @bill = SCOPE_IDENTITY(); " & _
-            "INSERT INTO BillItems (BillID, ServiceID, ServiceName, Price) VALUES " & rows.ToString() & "; COMMIT;", args.ToArray())
-    End Sub
+            "IF @stub <> 0 BEGIN UPDATE DiscountStubs SET UsedAt = GETDATE(), BillID = @bill WHERE StubID = @stub AND UsedAt IS NULL AND PrintedAt IS NOT NULL; " & _
+            "IF @@ROWCOUNT = 0 BEGIN ROLLBACK; THROW 50001, 'This stub was already used. Scan another stub or choose no discount.', 1; END; END; " & _
+            "INSERT INTO BillItems (BillID, ServiceID, ServiceName, Price) VALUES " & rows.ToString() & "; COMMIT; SELECT @bill AS BillID;", args.ToArray()).Rows(0)(0))
+    End Function
 
     Public Function SumOf(ByVal items As DataTable) As Decimal
         Dim sum As Decimal = 0

@@ -4,7 +4,7 @@
 Module Connection
 
     ' ================= CONFIGURE HERE =================
-    Public Const DatabasePassword As String = "" ' the password you chose in Setup-Server
+    Public Const DatabasePassword As String = "rancerios123" ' the password you chose in Setup-Server
     Public Const ServerIP As String = "192.168.10.200"
     Public Const ServerPort As String = "1433"
     Public Const DatabaseName As String = "StudentDB"
@@ -36,7 +36,7 @@ Module Connection
 
     ' Says what to check when something goes wrong.
     Public Function Explain(ByVal ex As SqlException) As String
-        If ex.Number = 18456 Then Return "The server refused the login. Check the password in Modules\Connection.vb."
+        If ex.Number = 18456 Then Return "The server refused the login: this program has a different password. On the server PC, run Build-App.cmd with the password from Setup-Server, then copy Client\App to this PC again."
         If ex.Number = 4060 Then Return "The database was not found. Run StudentDatabase.sql on the server PC."
         If ex.Class >= 20 Then Return "The server PC (" & ServerIP & ") cannot be reached." & vbCrLf & vbCrLf & _
             "Check that it is on, the cable is connected, and Setup-Server and Setup-Client were run."

@@ -1,0 +1,12 @@
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\bin\Release\StudentLAN.exe.config
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\bin\Release\StudentLAN.exe
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\bin\Release\StudentLAN.pdb
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\bin\Release\StudentLAN.xml
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\bin\Release\Guna.UI2.dll
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\bin\Release\Guna.UI2.xml
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\obj\x86\Release\StudentLAN.vbprojResolveAssemblyReference.cache
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\obj\x86\Release\StudentLAN.Resources.resources
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\obj\x86\Release\StudentLAN.vbproj.GenerateResource.Cache
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\obj\x86\Release\StudentLAN.exe
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\obj\x86\Release\StudentLAN.xml
+C:\Users\User Admin\OneDrive\Desktop\RANCE\LanBaseProject\Client\StudentLAN\StudentLAN\obj\x86\Release\StudentLAN.pdb

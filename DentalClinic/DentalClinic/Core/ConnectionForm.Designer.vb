@@ -135,6 +135,9 @@ Partial Class ConnectionForm
         Me.btnConnect.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnConnect.ForeColor = System.Drawing.Color.White
         Me.btnConnect.Location = New System.Drawing.Point(34, 318)
+        Me.btnConnect.Image = Global.DentalClinic.My.Resources.Resources.icon_connect_white
+        Me.btnConnect.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_connect_gray
+        Me.btnConnect.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnConnect.Name = "btnConnect"
         Me.btnConnect.Size = New System.Drawing.Size(292, 42)
         Me.btnConnect.TabIndex = 8

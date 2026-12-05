@@ -11,12 +11,12 @@ Module InventoryRepository
             "Totals AS (SELECT i.ItemID, i.ItemName, i.ItemType, i.Location, i.Price, i.UnitID, u.UnitName, i.LowStockLevel, " & _
             "ISNULL(SUM(CASE WHEN b.ExpiryDate < @today THEN 0 ELSE b.Quantity END), 0) AS Stock, " & _
             "MIN(CASE WHEN b.ExpiryDate >= @today THEN b.ExpiryDate END) AS NextExpiry, " & _
-            "MAX(CASE WHEN b.ExpiryDate < @today THEN 1 ELSE 0 END) AS IsExpired " & _
+            "MAX(CASE WHEN b.ExpiryDate < @today THEN 1 ELSE 0 END) AS IsExpired, ISNULL(SUM(CASE WHEN b.ExpiryDate < @today THEN b.Quantity END), 0) AS ExpiredQty " & _
             "FROM Items i JOIN Units u ON u.UnitID = i.UnitID LEFT JOIN Batches b ON b.ItemID = i.ItemID " & _
             "GROUP BY i.ItemID, i.ItemName, i.ItemType, i.Location, i.Price, i.UnitID, u.UnitName, i.LowStockLevel), " & _
             "Flags AS (SELECT *, CASE WHEN LowStockLevel > 0 AND Stock <= LowStockLevel THEN 1 ELSE 0 END AS IsLow, " & _
             "CASE WHEN NextExpiry <= DATEADD(DAY, 30, @today) THEN 1 ELSE 0 END AS IsSoon FROM Totals) " & _
-            "SELECT ItemID, ItemName, ItemType, Location, Price, Stock, UnitID, UnitName, LowStockLevel, NextExpiry, IsLow, IsSoon, IsExpired, " & _
+            "SELECT ItemID, ItemName, ItemType, Location, Price, Stock, UnitID, UnitName, LowStockLevel, NextExpiry, IsLow, IsSoon, IsExpired, ExpiredQty, DATEDIFF(DAY, @today, NextExpiry) AS DaysLeft, " & _
             "ISNULL(STUFF(CASE WHEN IsLow = 1 AND Stock = 0 THEN ', Out of stock' WHEN IsLow = 1 THEN ', Low stock' ELSE '' END + " & _
             "CASE WHEN IsExpired = 1 THEN ', Has expired stock' ELSE '' END + CASE WHEN IsSoon = 1 THEN ', Expires soon' ELSE '' END, 1, 2, ''), 'OK') AS Status " & _
             "FROM Flags WHERE @s = '' OR CHARINDEX(@s, ItemName) > 0 OR CHARINDEX(@s, Location) > 0 OR CHARINDEX(@s, ItemType) > 0 ORDER BY CASE WHEN IsLow + IsSoon + IsExpired > 0 THEN 0 ELSE 1 END, ItemName", _

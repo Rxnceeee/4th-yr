@@ -6,6 +6,8 @@ Public Class BookingPage
     Private selectedId As Integer = 0
 
     Private Sub BookingPage_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+
+        Look.AddStyle(btnBook)
         Try
             cboService.DisplayMember = "Label"
             cboService.ValueMember = "ServiceID"

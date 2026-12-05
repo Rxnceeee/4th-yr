@@ -24,6 +24,7 @@ Module Globals
 
     ' --- Clinic details printed on receipts ---
     Public Const ClinicName As String = "Dental Clinic"
+    Public Const ClinicTagline As String = "Clinic management system" ' shown under the name in the side menu
     Public Const ClinicAddress As String = ""
     Public Const ClinicTin As String = ""
     Public Const ReceiptNote As String = "This is not a BIR invoice."

@@ -47,7 +47,8 @@
 <body>
 <main>
   <h1>Dental Clinic Guide</h1>
-  <p>How patients, inventory and counter sales move through the program. Words in <b>bold</b> are the pages and buttons to click.</p>
+  <p>How patients, inventory and counter sales move through the program. Words in <b>bold</b> are the pages and buttons to click. Green buttons add something new; yellow buttons save changes to something that exists.</p>
+  <p>Admins start on the <b>Dashboard</b>: patients today, money collected today and this month, visits waiting for payment, money per day for the last 30 days (<b>Show table</b> lists the same numbers), and the top services and counter items.</p>
   <nav><a href="#patient">Patient visit</a> &nbsp; <a href="#inventory">Inventory</a> &nbsp; <a href="#counter">Counter sales</a> &nbsp; <a href="#discounts">Discounts</a> &nbsp; <a href="#roles">Who can do what</a></nav>
 
   <section id="patient">
@@ -61,13 +62,14 @@
         <tr><td>3</td><td>Dentist</td><td>Open <b>My patient</b> and click <b>Start taking patients</b>. The first patient in line appears.</td></tr>
         <tr><td>4</td><td>Dentist</td><td>Treat the patient. Add any extra service, and write the notes in <b>History and files</b>.</td></tr>
         <tr><td>5</td><td>Dentist</td><td>Click <b>Treatment done</b>. The patient goes to billing, and the next one in line appears.</td></tr>
-        <tr><td>6</td><td>Staff or admin</td><td>Open <b>Billing</b>, click the patient, check the discount, collect the payment and click <b>Mark as paid</b>.</td></tr>
+        <tr><td>6</td><td>Staff or admin</td><td>Open <b>Billing</b>, click the patient, check the discount and click <b>Receive payment</b>. Type the amount the patient paid (or click <b>Exact</b>), check the change, and click <b>Confirm payment</b>. The receipt opens next; click <b>Print receipt</b>.</td></tr>
       </tbody>
     </table>
     <h3>Good to know</h3>
     <ul class="notes">
       <li>A wrong service can be removed only while the patient is <b>Waiting</b>. Add the right one first, then remove the wrong one.</li>
       <li>Once the patient is in billing, only an admin can add a service.</li>
+      <li>To see the services on a bill already paid, flip the switch in <b>Billing</b> to <b>Paid bills</b> and click the bill. It shows the cash and change, and <b>Print receipt</b> prints the receipt again.</li>
       <li>Patient did not come? Use <b>Cancel visit</b> in Queue while they are waiting, or <b>Patient not here</b> if the dentist already has them.</li>
       <li>With more than one dentist, whoever is free gets the next patient. <b>Pause new patients</b> stops this during a break.</li>
     </ul>
@@ -80,10 +82,10 @@
     <table class="steps">
       <thead><tr><th></th><th>Who</th><th>What to do</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td>Staff or admin</td><td>Open <b>Inventory</b> and add the item: name, type, location code, unit, and the level for the low stock alert.</td></tr>
+        <tr><td>1</td><td>Staff or admin</td><td>Open <b>Inventory</b> and click <b>Add item</b>. Enter the name, type, location code, unit, and the level for the low stock alert. Price and quantity boxes take numbers only. To change an item, double-click it or click it and then <b>Edit item</b>.</td></tr>
         <tr><td>2</td><td>Staff or admin</td><td>When items arrive, click the item, then <b>Stock in / stock out</b>. Enter the quantity and expiry date, and click <b>Add stock</b>.</td></tr>
         <tr><td>3</td><td>Staff or admin</td><td>When items are used in the clinic, open the same window, enter the quantity and click <b>Take out</b>.</td></tr>
-        <tr><td>4</td><td>Staff or admin</td><td>Check the number beside <b>Inventory</b> in the menu. It counts the items that are low, expired, or expiring within 30 days.</td></tr>
+        <tr><td>4</td><td>Staff or admin</td><td>Check the number beside <b>Inventory</b> in the menu. It counts the items that are low, expired, or expiring within 30 days. Click a card at the top of Inventory to list only those items, and click it again to list all.</td></tr>
         <tr><td>5</td><td>Admin</td><td>Open <b>Expired items</b>, click the item and click <b>Delete expired</b>.</td></tr>
       </tbody>
     </table>
@@ -97,6 +99,7 @@
     <ul class="notes">
       <li>Treatments do not take supplies out of the inventory. Record used gloves, syringes and so on with step 3.</li>
       <li>Expired stock moves to <b>Expired items</b> by itself. It cannot be used or sold.</li>
+      <li>The <b>Status</b> column shows how much is left when stock is low (amber), how much has expired (red), how many days until the next expiry (blue), or OK (green).</li>
     </ul>
   </section>
 
@@ -116,7 +119,7 @@
     <ul class="notes">
       <li>The items leave the inventory as soon as the sale is paid. Stock that expires first is sold first.</li>
       <li>Check the items before you click Pay. A paid sale cannot be cancelled in the program.</li>
-      <li>To print a receipt again, choose <b>Past sales</b> at the top right and click the sale.</li>
+      <li>To see a past sale or print its receipt again, flip the switch at the top right to <b>Past sales</b> and click the sale.</li>
     </ul>
   </section>
 
@@ -127,6 +130,10 @@
       <li><b>Senior, 20%:</b> for age 60 and up, with an ID number. Billing chooses it by itself. At the counter, check the age on the ID.</li>
       <li><b>PWD, 20%:</b> with an ID number.</li>
       <li><b>Coupon or sale:</b> made by the admin in <b>Discounts</b>. Some need a minimum spend or have an end date.</li>
+      <li><b>Discount stubs:</b> the admin enters <b>Stubs to print (pcs)</b> in <b>Discounts</b> (no coupon code), saves, then clicks <b>Stubs and printing</b>. Ten stubs print on each A4 or Letter page. Each stub has its own QR code and barcode.</li>
+      <li>To use a stub, choose <b>Coupon or stub</b> in Billing or Counter sales and scan it with the USB scanner (or type the code under the barcode).</li>
+      <li>A stub works once. A used, copied or unprinted stub is refused, and the message says where it was used. A stub prints only once, so a lost stub cannot be printed again.</li>
+      <li>To check a stub, scan it into the box at the top of the <b>Stubs and printing</b> window. It shows whether the stub was printed, who printed it, and the bill or sale it was used on.</li>
     </ul>
   </section>
 
@@ -134,7 +141,7 @@
     <h2>Who can do what</h2>
     <table class="roles">
       <tbody>
-        <tr><th scope="row">Admin</th><td>Queue, patients, billing, counter sales and inventory. Only the admin manages users, service prices and discounts, and deletes expired items.</td></tr>
+        <tr><th scope="row">Admin</th><td>Dashboard, queue, patients, billing, counter sales and inventory. Only the admin sees the dashboard, manages users, service prices and discounts, and deletes expired items.</td></tr>
         <tr><th scope="row">Staff</th><td>Queue, patients, billing, counter sales and inventory.</td></tr>
         <tr><th scope="row">Dentist</th><td>My patient and the queue. Can read patient details and write their history.</td></tr>
         <tr><th scope="row">Patient</th><td>Their own profile, history, PDF files and bookings.</td></tr>

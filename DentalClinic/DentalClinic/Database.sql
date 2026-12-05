@@ -135,6 +135,13 @@ IF COL_LENGTH('dbo.QueueEntries', 'DentistID') IS NULL
     -- The dentist who started the treatment. NULL when staff or admin started it.
     ALTER TABLE dbo.QueueEntries ADD DentistID INT NULL REFERENCES dbo.Users(UserID);
 GO
+IF COL_LENGTH('dbo.Bills', 'Cash') IS NULL
+    -- The cash the patient handed over. Empty on bills paid before the program asked for it.
+    ALTER TABLE dbo.Bills ADD Cash DECIMAL(12,2) NULL;
+GO
+IF OBJECT_ID('dbo.CK_Bills_Cash') IS NULL
+    ALTER TABLE dbo.Bills ADD CONSTRAINT CK_Bills_Cash CHECK (Cash IS NULL OR Cash >= Total);
+GO
 IF OBJECT_ID('dbo.Units') IS NULL
 BEGIN
     CREATE TABLE dbo.Units (
@@ -200,6 +207,24 @@ IF OBJECT_ID('dbo.Sales') IS NULL
         UserID          INT           NOT NULL REFERENCES dbo.Users(UserID),
         CHECK (Total = Subtotal - DiscountAmount AND Total >= 0 AND Cash >= Total),
         CHECK ((DiscountKind = 'Promo' AND DiscountID IS NOT NULL) OR (DiscountKind <> 'Promo' AND DiscountID IS NULL))
+    );
+GO
+IF OBJECT_ID('dbo.DiscountStubs') IS NULL
+    -- Printed discount stubs. Each has its own code (as a QR code and a barcode), is printed once and works once.
+    CREATE TABLE dbo.DiscountStubs (
+        StubID     INT IDENTITY(1,1) PRIMARY KEY,
+        DiscountID INT         NOT NULL REFERENCES dbo.Discounts(DiscountID),
+        StubNo     INT         NOT NULL,
+        StubCode   VARCHAR(20) NOT NULL UNIQUE,
+        PrintedAt  DATETIME    NULL,
+        PrintedBy  INT         NULL REFERENCES dbo.Users(UserID),
+        UsedAt     DATETIME    NULL,
+        BillID     INT         NULL REFERENCES dbo.Bills(BillID),
+        SaleID     INT         NULL REFERENCES dbo.Sales(SaleID),
+        UNIQUE (DiscountID, StubNo),
+        CHECK ((PrintedAt IS NULL AND PrintedBy IS NULL) OR (PrintedAt IS NOT NULL AND PrintedBy IS NOT NULL)),
+        CHECK (UsedAt IS NULL OR PrintedAt IS NOT NULL),
+        CHECK (BillID IS NULL OR SaleID IS NULL)
     );
 GO
 IF OBJECT_ID('dbo.SaleItems') IS NULL

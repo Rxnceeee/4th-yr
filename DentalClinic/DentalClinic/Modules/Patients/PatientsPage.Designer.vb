@@ -214,6 +214,9 @@ Partial Class PatientsPage
         Me.btnSave.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnSave.ForeColor = System.Drawing.Color.White
         Me.btnSave.Location = New System.Drawing.Point(20, 394)
+        Me.btnSave.Image = Global.DentalClinic.My.Resources.Resources.icon_save_white
+        Me.btnSave.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_save_gray
+        Me.btnSave.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(254, 40)
         Me.btnSave.TabIndex = 12
@@ -229,6 +232,9 @@ Partial Class PatientsPage
         Me.btnClear.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnClear.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnClear.Location = New System.Drawing.Point(20, 444)
+        Me.btnClear.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_azure
+        Me.btnClear.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_gray
+        Me.btnClear.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(122, 38)
         Me.btnClear.TabIndex = 13
@@ -244,6 +250,9 @@ Partial Class PatientsPage
         Me.btnDelete.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnDelete.ForeColor = System.Drawing.Color.White
         Me.btnDelete.Location = New System.Drawing.Point(152, 444)
+        Me.btnDelete.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_white
+        Me.btnDelete.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_gray
+        Me.btnDelete.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnDelete.Name = "btnDelete"
         Me.btnDelete.Size = New System.Drawing.Size(122, 38)
         Me.btnDelete.TabIndex = 14
@@ -260,6 +269,9 @@ Partial Class PatientsPage
         Me.btnPatientLogin.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnPatientLogin.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnPatientLogin.Location = New System.Drawing.Point(20, 492)
+        Me.btnPatientLogin.Image = Global.DentalClinic.My.Resources.Resources.icon_key_azure
+        Me.btnPatientLogin.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_key_gray
+        Me.btnPatientLogin.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnPatientLogin.Name = "btnPatientLogin"
         Me.btnPatientLogin.Size = New System.Drawing.Size(254, 38)
         Me.btnPatientLogin.TabIndex = 15
@@ -276,6 +288,9 @@ Partial Class PatientsPage
         Me.btnHistory.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnHistory.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnHistory.Location = New System.Drawing.Point(20, 540)
+        Me.btnHistory.Image = Global.DentalClinic.My.Resources.Resources.icon_history_azure
+        Me.btnHistory.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_history_gray
+        Me.btnHistory.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnHistory.Name = "btnHistory"
         Me.btnHistory.Size = New System.Drawing.Size(254, 38)
         Me.btnHistory.TabIndex = 16

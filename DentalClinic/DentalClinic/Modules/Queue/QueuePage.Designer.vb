@@ -81,6 +81,9 @@ Partial Class QueuePage
         Me.btnRefresh.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnRefresh.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnRefresh.Location = New System.Drawing.Point(732, 20)
+        Me.btnRefresh.Image = Global.DentalClinic.My.Resources.Resources.icon_refresh_azure
+        Me.btnRefresh.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_refresh_gray
+        Me.btnRefresh.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnRefresh.Name = "btnRefresh"
         Me.btnRefresh.Size = New System.Drawing.Size(104, 36)
         Me.btnRefresh.TabIndex = 1
@@ -302,6 +305,9 @@ Partial Class QueuePage
         Me.btnAdd.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnAdd.ForeColor = System.Drawing.Color.White
         Me.btnAdd.Location = New System.Drawing.Point(20, 226)
+        Me.btnAdd.Image = Global.DentalClinic.My.Resources.Resources.icon_addperson_white
+        Me.btnAdd.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_addperson_gray
+        Me.btnAdd.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnAdd.Name = "btnAdd"
         Me.btnAdd.Size = New System.Drawing.Size(254, 40)
         Me.btnAdd.TabIndex = 18
@@ -341,6 +347,9 @@ Partial Class QueuePage
         Me.btnNext.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnNext.ForeColor = System.Drawing.Color.White
         Me.btnNext.Location = New System.Drawing.Point(20, 346)
+        Me.btnNext.Image = Global.DentalClinic.My.Resources.Resources.icon_next_white
+        Me.btnNext.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_next_gray
+        Me.btnNext.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnNext.Name = "btnNext"
         Me.btnNext.Size = New System.Drawing.Size(254, 40)
         Me.btnNext.TabIndex = 21
@@ -357,6 +366,9 @@ Partial Class QueuePage
         Me.btnCancel.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnCancel.ForeColor = System.Drawing.Color.White
         Me.btnCancel.Location = New System.Drawing.Point(20, 394)
+        Me.btnCancel.Image = Global.DentalClinic.My.Resources.Resources.icon_cancel_white
+        Me.btnCancel.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_cancel_gray
+        Me.btnCancel.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(254, 38)
         Me.btnCancel.TabIndex = 22
@@ -373,6 +385,9 @@ Partial Class QueuePage
         Me.btnHistory.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnHistory.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnHistory.Location = New System.Drawing.Point(20, 440)
+        Me.btnHistory.Image = Global.DentalClinic.My.Resources.Resources.icon_history_azure
+        Me.btnHistory.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_history_gray
+        Me.btnHistory.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnHistory.Name = "btnHistory"
         Me.btnHistory.Size = New System.Drawing.Size(254, 38)
         Me.btnHistory.TabIndex = 23
@@ -449,6 +464,9 @@ Partial Class QueuePage
         Me.btnAddItem.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnAddItem.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnAddItem.Location = New System.Drawing.Point(820, 538)
+        Me.btnAddItem.Image = Global.DentalClinic.My.Resources.Resources.icon_add_azure
+        Me.btnAddItem.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_add_gray
+        Me.btnAddItem.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnAddItem.Name = "btnAddItem"
         Me.btnAddItem.Size = New System.Drawing.Size(80, 36)
         Me.btnAddItem.TabIndex = 27
@@ -465,6 +483,9 @@ Partial Class QueuePage
         Me.btnRemoveItem.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnRemoveItem.ForeColor = System.Drawing.Color.White
         Me.btnRemoveItem.Location = New System.Drawing.Point(908, 538)
+        Me.btnRemoveItem.Image = Global.DentalClinic.My.Resources.Resources.icon_remove_white
+        Me.btnRemoveItem.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_remove_gray
+        Me.btnRemoveItem.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnRemoveItem.Name = "btnRemoveItem"
         Me.btnRemoveItem.Size = New System.Drawing.Size(118, 36)
         Me.btnRemoveItem.TabIndex = 28

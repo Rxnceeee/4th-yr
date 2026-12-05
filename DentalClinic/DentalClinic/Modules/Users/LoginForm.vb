@@ -6,6 +6,7 @@ Public Class LoginForm
     Private firstRun As Boolean
 
     Private Sub LoginForm_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        PasswordEye.Add(txtPassword, txtConfirm)
         Try
             firstRun = Not UserRepository.AnyUsers()
         Catch ex As SqlException
@@ -19,6 +20,7 @@ Public Class LoginForm
         If firstRun Then
             lblMode.Text = "Create the admin account"
             btnLogin.Text = "Create account"
+            Look.AddStyle(btnLogin)
         Else
             ' Close the gap left by the hidden box.
             Dim gap As Integer = txtConfirm.Top - txtPassword.Top

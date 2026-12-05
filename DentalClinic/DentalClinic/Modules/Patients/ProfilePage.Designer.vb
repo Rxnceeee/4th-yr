@@ -150,6 +150,9 @@ Partial Class ProfilePage
         Me.btnOpenFile.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnOpenFile.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnOpenFile.Location = New System.Drawing.Point(886, 470)
+        Me.btnOpenFile.Image = Global.DentalClinic.My.Resources.Resources.icon_open_azure
+        Me.btnOpenFile.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_open_gray
+        Me.btnOpenFile.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnOpenFile.Name = "btnOpenFile"
         Me.btnOpenFile.Size = New System.Drawing.Size(140, 34)
         Me.btnOpenFile.TabIndex = 7

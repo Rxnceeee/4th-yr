@@ -58,8 +58,9 @@
         <tr><td>1</td><td>Both</td><td>Copy the whole <b>LanBaseProject</b> folder to each PC. Connect the cable and turn both PCs on.</td></tr>
         <tr><td>2</td><td>Server</td><td>Open SSMS and click <b>New Query</b>. Paste everything from <b>Server\StudentDatabase.sql</b> and click <b>Execute</b>.</td></tr>
         <tr><td>3</td><td>Server</td><td>Double-click <b>Server\Setup-Server.cmd</b> and choose a database password. Wait for "The server is ready".</td></tr>
-        <tr><td>4</td><td>Client</td><td>Double-click <b>Client\Setup-Client.cmd</b>. Wait for "The client can reach the server".</td></tr>
-        <tr><td>5</td><td>Client</td><td>Open <b>Client\StudentLAN\StudentLAN.sln</b> in VB 2010. Type the password in <b>Connection.vb</b> (see below) and press <b>F5</b>.</td></tr>
+        <tr><td>4</td><td>Server</td><td>Double-click <b>Build-App.cmd</b> and type the same password. Wait for "The program is ready in Client\App".</td></tr>
+        <tr><td>5</td><td>Client</td><td>Copy the <b>Client\App</b> folder from the server PC (a USB stick is fine). Double-click <b>Client\Setup-Client.cmd</b> and wait for "The client can reach the server".</td></tr>
+        <tr><td>6</td><td>Client</td><td>Double-click <b>StudentLAN.exe</b> in the App folder. The client PC does not need VB 2010.</td></tr>
       </tbody>
     </table>
     <p style="margin-top:10px">Windows asks for permission when a setup file starts. Click <b>Yes</b>.</p>
@@ -67,10 +68,10 @@
 
   <section>
     <h2>Where to configure</h2>
-    <p>In VB 2010, open <b>Modules</b>, then <b>Connection.vb</b>. The settings are at the top, under CONFIGURE HERE. Normally you change only the password.</p>
+    <p>Build-App puts the password in for you. The other settings are in <b>Client\StudentLAN\StudentLAN\Modules\Connection.vb</b>, at the top under CONFIGURE HERE. If you change one, run Build-App again on the server PC and copy Client\App to the client again.</p>
     <table class="roles">
       <tbody>
-        <tr><th scope="row">DatabasePassword</th><td>The password you chose in step 3, between the quotes: <b>"yourpassword"</b></td></tr>
+        <tr><th scope="row">DatabasePassword</th><td>The password you chose in step 3. Build-App writes it here.</td></tr>
         <tr><th scope="row">ServerIP</th><td>192.168.10.200, the server PC. The client PC is 192.168.10.201.</td></tr>
         <tr><th scope="row">ServerPort</th><td>1433</td></tr>
         <tr><th scope="row">DatabaseName</th><td>StudentDB</td></tr>
@@ -83,7 +84,7 @@
     <h2>Test it</h2>
     <ul class="notes">
       <li>On the client, choose a photo, fill in the boxes and click <b>Register</b>.</li>
-      <li>To see the list on the server too, do step 5 there with the same password. Click <b>Refresh</b> after the client adds a student.</li>
+      <li>To see the list on the server too, double-click <b>Client\App\StudentLAN.exe</b> on the server PC. Click <b>Refresh</b> after the client adds a student.</li>
     </ul>
   </section>
 
@@ -93,7 +94,7 @@
       <tbody>
         <tr><th scope="row">No cable found</th><td>Check both ends of the cable, and that both PCs are on.</td></tr>
         <tr><th scope="row">Server cannot be reached</th><td>Run Setup-Server on the server, then Setup-Client on the client.</td></tr>
-        <tr><th scope="row">Login refused</th><td>The password in Connection.vb is different. To choose a new one, run Setup-Server again.</td></tr>
+        <tr><th scope="row">Login refused</th><td>The program has a different password. Run Build-App on the server PC with the password from Setup-Server, and copy Client\App to the client again. To choose a new password, run Setup-Server, then Build-App.</td></tr>
         <tr><th scope="row">Port 1433 is in use</th><td>The server has two SQL Servers. Run StudentDatabase.sql in the one that already uses the port.</td></tr>
       </tbody>
     </table>

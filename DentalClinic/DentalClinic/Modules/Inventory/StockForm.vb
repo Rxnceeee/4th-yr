@@ -8,6 +8,10 @@ Public Class StockForm
     Public UnitName As String = ""
 
     Private Sub StockForm_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+
+        NumberBox.Allow(txtIn, 2)
+        NumberBox.Allow(txtOut, 2)
+        Look.AddStyle(btnIn)
         lblTitle.Text = ItemName
         lblInQuantity.Text = "Quantity (" & UnitName & ")"
         lblOutQuantity.Text = "Quantity (" & UnitName & ")"
@@ -60,8 +64,8 @@ Public Class StockForm
     Private Sub btnIn_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnIn.Click
         Dim expiry As Object = DBNull.Value
         If cboExpiry.SelectedIndex = 0 Then expiry = dtpExpiry.Value.Date
-        If numIn.Value <= 0 Then
-            MessageBox.Show("Please enter the quantity.", "Dental Clinic")
+        If NumberBox.Problem(txtIn, "quantity", True) <> "" Then
+            MessageBox.Show(NumberBox.Problem(txtIn, "quantity", True), "Dental Clinic")
             Return
         End If
         If cboExpiry.SelectedIndex = 0 AndAlso dtpExpiry.Value.Date < Date.Today Then
@@ -69,8 +73,8 @@ Public Class StockForm
             Return
         End If
         Try
-            InventoryRepository.StockIn(ItemId, numIn.Value, expiry)
-            numIn.Value = 0
+            InventoryRepository.StockIn(ItemId, NumberBox.Value(txtIn), expiry)
+            txtIn.Text = ""
         Catch ex As SqlException
             Db.ShowError(ex)
         End Try
@@ -78,8 +82,8 @@ Public Class StockForm
     End Sub
 
     Private Sub btnOut_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnOut.Click
-        If numOut.Value <= 0 Then
-            MessageBox.Show("Please enter the quantity.", "Dental Clinic")
+        If NumberBox.Problem(txtOut, "quantity", True) <> "" Then
+            MessageBox.Show(NumberBox.Problem(txtOut, "quantity", True), "Dental Clinic")
             Return
         End If
         If dgvBatches.SelectedRows.Count = 0 Then
@@ -87,8 +91,8 @@ Public Class StockForm
             Return
         End If
         Try
-            InventoryRepository.StockOut(ItemId, numOut.Value, dgvBatches.SelectedRows(0).Cells("ExpiryDate").Value, cboReason.Text)
-            numOut.Value = 0
+            InventoryRepository.StockOut(ItemId, NumberBox.Value(txtOut), dgvBatches.SelectedRows(0).Cells("ExpiryDate").Value, cboReason.Text)
+            txtOut.Text = ""
         Catch ex As SqlException
             Db.ShowError(ex)
         End Try

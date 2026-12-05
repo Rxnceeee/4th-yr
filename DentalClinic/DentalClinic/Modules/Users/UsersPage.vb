@@ -7,6 +7,7 @@ Public Class UsersPage
     Private selectedId As Integer = 0
 
     Private Sub UsersPage_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        PasswordEye.Add(txtPassword)
         ClearForm()
         LoadUsers()
     End Sub
@@ -65,6 +66,7 @@ Public Class UsersPage
         lblMode.Text = "Edit user"
         lblPassword.Text = "New password (leave empty to keep)"
         btnSave.Text = "Save changes"
+        Look.EditStyle(btnSave)
     End Sub
 
     Private Sub ClearForm()
@@ -77,6 +79,7 @@ Public Class UsersPage
         lblMode.Text = "Add a user"
         lblPassword.Text = "Password (at least 8 characters)"
         btnSave.Text = "Add user"
+        Look.AddStyle(btnSave)
         dgvUsers.ClearSelection()
     End Sub
 

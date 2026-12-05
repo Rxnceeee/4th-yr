@@ -24,7 +24,7 @@ Partial Class StockForm
         Me.pnlIn = New Guna.UI2.WinForms.Guna2Panel()
         Me.lblIn = New System.Windows.Forms.Label()
         Me.lblInQuantity = New System.Windows.Forms.Label()
-        Me.numIn = New Guna.UI2.WinForms.Guna2NumericUpDown()
+        Me.txtIn = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblExpiry = New System.Windows.Forms.Label()
         Me.cboExpiry = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.dtpExpiry = New Guna.UI2.WinForms.Guna2DateTimePicker()
@@ -33,7 +33,7 @@ Partial Class StockForm
         Me.lblOut = New System.Windows.Forms.Label()
         Me.lblOutHint = New System.Windows.Forms.Label()
         Me.lblOutQuantity = New System.Windows.Forms.Label()
-        Me.numOut = New Guna.UI2.WinForms.Guna2NumericUpDown()
+        Me.txtOut = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblReason = New System.Windows.Forms.Label()
         Me.cboReason = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.btnOut = New Guna.UI2.WinForms.Guna2Button()
@@ -63,7 +63,7 @@ Partial Class StockForm
         '
         Me.pnlIn.Controls.Add(Me.lblIn)
         Me.pnlIn.Controls.Add(Me.lblInQuantity)
-        Me.pnlIn.Controls.Add(Me.numIn)
+        Me.pnlIn.Controls.Add(Me.txtIn)
         Me.pnlIn.Controls.Add(Me.lblExpiry)
         Me.pnlIn.Controls.Add(Me.cboExpiry)
         Me.pnlIn.Controls.Add(Me.dtpExpiry)
@@ -98,22 +98,18 @@ Partial Class StockForm
         Me.lblInQuantity.TabIndex = 3
         Me.lblInQuantity.Text = "Quantity"
         '
-        'numIn
+        'txtIn
         '
-        Me.numIn.BorderRadius = 8
-        Me.numIn.BorderColor = System.Drawing.Color.FromArgb(CType(CType(196, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.numIn.Font = New System.Drawing.Font("Segoe UI", 10.5!)
-        Me.numIn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
-        Me.numIn.BackColor = System.Drawing.Color.Transparent
-        Me.numIn.DecimalPlaces = 2
-        Me.numIn.ThousandsSeparator = True
-        Me.numIn.UpDownButtonFillColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(254, Byte), Integer))
-        Me.numIn.UpDownButtonForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
-        Me.numIn.Location = New System.Drawing.Point(20, 64)
-        Me.numIn.Name = "numIn"
-        Me.numIn.Size = New System.Drawing.Size(254, 36)
-        Me.numIn.TabIndex = 4
-        Me.numIn.Maximum = New Decimal(New Integer() {1000000, 0, 0, 0})
+        Me.txtIn.BorderRadius = 8
+        Me.txtIn.BorderColor = System.Drawing.Color.FromArgb(CType(CType(196, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtIn.Font = New System.Drawing.Font("Segoe UI", 10.5!)
+        Me.txtIn.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
+        Me.txtIn.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.txtIn.PlaceholderText = "0"
+        Me.txtIn.Location = New System.Drawing.Point(20, 64)
+        Me.txtIn.Name = "txtIn"
+        Me.txtIn.Size = New System.Drawing.Size(254, 36)
+        Me.txtIn.TabIndex = 4
         '
         'lblExpiry
         '
@@ -169,6 +165,9 @@ Partial Class StockForm
         Me.btnIn.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnIn.ForeColor = System.Drawing.Color.White
         Me.btnIn.Location = New System.Drawing.Point(20, 222)
+        Me.btnIn.Image = Global.DentalClinic.My.Resources.Resources.icon_add_white
+        Me.btnIn.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_add_gray
+        Me.btnIn.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnIn.Name = "btnIn"
         Me.btnIn.Size = New System.Drawing.Size(254, 40)
         Me.btnIn.TabIndex = 8
@@ -179,7 +178,7 @@ Partial Class StockForm
         Me.pnlOut.Controls.Add(Me.lblOut)
         Me.pnlOut.Controls.Add(Me.lblOutHint)
         Me.pnlOut.Controls.Add(Me.lblOutQuantity)
-        Me.pnlOut.Controls.Add(Me.numOut)
+        Me.pnlOut.Controls.Add(Me.txtOut)
         Me.pnlOut.Controls.Add(Me.lblReason)
         Me.pnlOut.Controls.Add(Me.cboReason)
         Me.pnlOut.Controls.Add(Me.btnOut)
@@ -224,22 +223,18 @@ Partial Class StockForm
         Me.lblOutQuantity.TabIndex = 12
         Me.lblOutQuantity.Text = "Quantity"
         '
-        'numOut
+        'txtOut
         '
-        Me.numOut.BorderRadius = 8
-        Me.numOut.BorderColor = System.Drawing.Color.FromArgb(CType(CType(196, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.numOut.Font = New System.Drawing.Font("Segoe UI", 10.5!)
-        Me.numOut.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
-        Me.numOut.BackColor = System.Drawing.Color.Transparent
-        Me.numOut.DecimalPlaces = 2
-        Me.numOut.ThousandsSeparator = True
-        Me.numOut.UpDownButtonFillColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(254, Byte), Integer))
-        Me.numOut.UpDownButtonForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
-        Me.numOut.Location = New System.Drawing.Point(20, 86)
-        Me.numOut.Name = "numOut"
-        Me.numOut.Size = New System.Drawing.Size(254, 36)
-        Me.numOut.TabIndex = 13
-        Me.numOut.Maximum = New Decimal(New Integer() {1000000, 0, 0, 0})
+        Me.txtOut.BorderRadius = 8
+        Me.txtOut.BorderColor = System.Drawing.Color.FromArgb(CType(CType(196, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtOut.Font = New System.Drawing.Font("Segoe UI", 10.5!)
+        Me.txtOut.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
+        Me.txtOut.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.txtOut.PlaceholderText = "0"
+        Me.txtOut.Location = New System.Drawing.Point(20, 86)
+        Me.txtOut.Name = "txtOut"
+        Me.txtOut.Size = New System.Drawing.Size(254, 36)
+        Me.txtOut.TabIndex = 13
         '
         'lblReason
         '
@@ -278,6 +273,9 @@ Partial Class StockForm
         Me.btnOut.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnOut.ForeColor = System.Drawing.Color.White
         Me.btnOut.Location = New System.Drawing.Point(20, 212)
+        Me.btnOut.Image = Global.DentalClinic.My.Resources.Resources.icon_takeout_white
+        Me.btnOut.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_takeout_gray
+        Me.btnOut.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnOut.Name = "btnOut"
         Me.btnOut.Size = New System.Drawing.Size(254, 40)
         Me.btnOut.TabIndex = 16
@@ -403,7 +401,7 @@ Partial Class StockForm
     Friend WithEvents pnlIn As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents lblIn As System.Windows.Forms.Label
     Friend WithEvents lblInQuantity As System.Windows.Forms.Label
-    Friend WithEvents numIn As Guna.UI2.WinForms.Guna2NumericUpDown
+    Friend WithEvents txtIn As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblExpiry As System.Windows.Forms.Label
     Friend WithEvents cboExpiry As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents dtpExpiry As Guna.UI2.WinForms.Guna2DateTimePicker
@@ -412,7 +410,7 @@ Partial Class StockForm
     Friend WithEvents lblOut As System.Windows.Forms.Label
     Friend WithEvents lblOutHint As System.Windows.Forms.Label
     Friend WithEvents lblOutQuantity As System.Windows.Forms.Label
-    Friend WithEvents numOut As Guna.UI2.WinForms.Guna2NumericUpDown
+    Friend WithEvents txtOut As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblReason As System.Windows.Forms.Label
     Friend WithEvents cboReason As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents btnOut As Guna.UI2.WinForms.Guna2Button

@@ -56,6 +56,9 @@ Partial Class ReceiptForm
         Me.btnPrint.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnPrint.ForeColor = System.Drawing.Color.White
         Me.btnPrint.Location = New System.Drawing.Point(16, 540)
+        Me.btnPrint.Image = Global.DentalClinic.My.Resources.Resources.icon_print_white
+        Me.btnPrint.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_print_gray
+        Me.btnPrint.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnPrint.Name = "btnPrint"
         Me.btnPrint.Size = New System.Drawing.Size(308, 44)
         Me.btnPrint.TabIndex = 2

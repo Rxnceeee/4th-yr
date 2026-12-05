@@ -110,6 +110,9 @@ Partial Class PatientLoginForm
         Me.btnSave.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnSave.ForeColor = System.Drawing.Color.White
         Me.btnSave.Location = New System.Drawing.Point(34, 250)
+        Me.btnSave.Image = Global.DentalClinic.My.Resources.Resources.icon_key_white
+        Me.btnSave.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_key_gray
+        Me.btnSave.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(292, 42)
         Me.btnSave.TabIndex = 6

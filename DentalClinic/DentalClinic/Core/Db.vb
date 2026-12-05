@@ -53,6 +53,8 @@ Module Db
                     message = "That item already exists."
                 ElseIf ex.Message.Contains("dbo.Units") Then
                     message = "That unit already exists."
+                ElseIf ex.Message.Contains("dbo.DiscountStubs") Then
+                    message = "Stubs were being made on two PCs at once. Please save again."
                 ElseIf ex.Message.Contains("dbo.Discounts") Then
                     message = "That coupon code is already used."
                 Else

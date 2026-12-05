@@ -18,7 +18,7 @@ try {
     Write-Host "Looking for the server at $ServerIP..."
     if (Test-Server) {
         Write-Host "`nThe client can reach the server." -ForegroundColor Green
-        Write-Host 'Now open StudentLAN.sln and type the database password in Modules\Connection.vb.'
+        Write-Host 'Now double-click StudentLAN.exe in the App folder you copied from the server PC (Build-App makes it).'
     }
     elseif (Test-Connection $ServerIP -Count 2 -Quiet) { throw 'The server PC answers, but its SQL Server does not. Run Setup-Server on the server PC, then try again.' }
     else { throw 'The server PC does not answer. Check the cable, and run Setup-Server on the server PC first.' }

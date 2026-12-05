@@ -187,6 +187,9 @@ Partial Class HistoryForm
         Me.btnSave.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnSave.ForeColor = System.Drawing.Color.White
         Me.btnSave.Location = New System.Drawing.Point(20, 494)
+        Me.btnSave.Image = Global.DentalClinic.My.Resources.Resources.icon_save_white
+        Me.btnSave.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_save_gray
+        Me.btnSave.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(254, 40)
         Me.btnSave.TabIndex = 10
@@ -213,6 +216,9 @@ Partial Class HistoryForm
         Me.btnDeleteRecord.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnDeleteRecord.ForeColor = System.Drawing.Color.White
         Me.btnDeleteRecord.Location = New System.Drawing.Point(836, 118)
+        Me.btnDeleteRecord.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_white
+        Me.btnDeleteRecord.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_gray
+        Me.btnDeleteRecord.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnDeleteRecord.Name = "btnDeleteRecord"
         Me.btnDeleteRecord.Size = New System.Drawing.Size(140, 34)
         Me.btnDeleteRecord.TabIndex = 12
@@ -272,6 +278,9 @@ Partial Class HistoryForm
         Me.btnAddFile.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnAddFile.ForeColor = System.Drawing.Color.White
         Me.btnAddFile.Location = New System.Drawing.Point(536, 444)
+        Me.btnAddFile.Image = Global.DentalClinic.My.Resources.Resources.icon_attach_white
+        Me.btnAddFile.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_attach_gray
+        Me.btnAddFile.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnAddFile.Name = "btnAddFile"
         Me.btnAddFile.Size = New System.Drawing.Size(140, 34)
         Me.btnAddFile.TabIndex = 15
@@ -287,6 +296,9 @@ Partial Class HistoryForm
         Me.btnOpenFile.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnOpenFile.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnOpenFile.Location = New System.Drawing.Point(686, 444)
+        Me.btnOpenFile.Image = Global.DentalClinic.My.Resources.Resources.icon_open_azure
+        Me.btnOpenFile.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_open_gray
+        Me.btnOpenFile.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnOpenFile.Name = "btnOpenFile"
         Me.btnOpenFile.Size = New System.Drawing.Size(140, 34)
         Me.btnOpenFile.TabIndex = 16
@@ -302,6 +314,9 @@ Partial Class HistoryForm
         Me.btnDeleteFile.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnDeleteFile.ForeColor = System.Drawing.Color.White
         Me.btnDeleteFile.Location = New System.Drawing.Point(836, 444)
+        Me.btnDeleteFile.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_white
+        Me.btnDeleteFile.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_gray
+        Me.btnDeleteFile.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnDeleteFile.Name = "btnDeleteFile"
         Me.btnDeleteFile.Size = New System.Drawing.Size(140, 34)
         Me.btnDeleteFile.TabIndex = 17

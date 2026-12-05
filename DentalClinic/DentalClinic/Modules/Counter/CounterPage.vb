@@ -1,9 +1,13 @@
 ﻿Imports System.Data.SqlClient
 
-' Admin and staff: sell retail items over the counter. The buyer's name is not needed.
+' Admin and staff: sell retail items over the counter, and look back at past sales. The buyer's name is not needed.
 Public Class CounterPage
 
+    Private ReadOnly OnColor As Color = Color.FromArgb(0, 120, 212)
+    Private ReadOnly OffColor As Color = Color.FromArgb(76, 99, 122)
+
     Private cart As New DataTable()
+    Private pastSaleId As Integer = 0
 
     Private Sub CounterPage_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
         cart.Columns.Add("ItemID", GetType(Integer))
@@ -12,16 +16,6 @@ Public Class CounterPage
         cart.Columns.Add("Price", GetType(Decimal))
         cart.Columns.Add("Quantity", GetType(Decimal))
         cart.Columns.Add("Amount", GetType(Decimal))
-        dgvCart.DataSource = cart
-        For Each name As String In New String() {"ItemID", "UnitName", "Price"}
-            dgvCart.Columns(name).Visible = False
-        Next
-        dgvCart.Columns("ItemName").HeaderText = "Item"
-        dgvCart.Columns("ItemName").FillWeight = 170
-        dgvCart.Columns("Quantity").HeaderText = "Qty"
-        dgvCart.Columns("Quantity").FillWeight = 55
-        dgvCart.Columns("Quantity").DefaultCellStyle.Format = "#,##0.##"
-        dgvCart.Columns("Amount").DefaultCellStyle.Format = PesoFormat
         Try
             cboDiscount.DisplayMember = "Label"
             cboDiscount.ValueMember = "Choice"
@@ -31,13 +25,43 @@ Public Class CounterPage
             Return
         End Try
         ClearSale()
-        cboView.SelectedIndex = 0 ' this also loads the list
+        ShowView() ' this also loads the list
+    End Sub
+
+    ' The switch at the top: a new sale, or past sales.
+    Private Sub tglPast_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles tglPast.CheckedChanged
+        ShowView()
+    End Sub
+
+    Private Sub lblNew_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lblNew.Click
+        tglPast.Checked = False
+    End Sub
+
+    Private Sub lblPast_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lblPast.Click
+        tglPast.Checked = True
+    End Sub
+
+    ' The sale being made stays in place while past sales are shown.
+    Private Sub ShowView()
+        Dim past As Boolean = tglPast.Checked
+        lblNew.ForeColor = If(past, OffColor, OnColor)
+        lblPast.ForeColor = If(past, OnColor, OffColor)
+        For Each control As Control In New Control() {btnRemove, btnClear, cboDiscount, numCash, lblChange, btnPay}
+            control.Visible = Not past
+        Next
+        btnReceipt.Visible = past
+        If past Then
+            ClearPastSale()
+        Else
+            ShowCart()
+        End If
+        LoadList()
     End Sub
 
     Private Sub LoadList()
         Try
             dgvItems.DataSource = Nothing
-            If cboView.SelectedIndex = 0 Then
+            If Not tglPast.Checked Then
                 lblHint.Text = "Click an item to add it"
                 dgvItems.DataSource = SalesRepository.GetItems()
                 dgvItems.Columns("ItemID").Visible = False
@@ -49,7 +73,7 @@ Public Class CounterPage
                 dgvItems.Columns("UnitName").HeaderText = "Unit"
                 dgvItems.Columns("UnitName").FillWeight = 70
             Else
-                lblHint.Text = "Click a sale to see its receipt"
+                lblHint.Text = "Click a sale to see what was sold"
                 dgvItems.DataSource = SalesRepository.GetPast()
                 dgvItems.Columns("SaleID").HeaderText = "No."
                 dgvItems.Columns("SaleID").FillWeight = 50
@@ -63,12 +87,8 @@ Public Class CounterPage
         Catch ex As SqlException
             Db.ShowError(ex)
         End Try
-        numQuantity.Visible = (cboView.SelectedIndex = 0)
+        numQuantity.Visible = Not tglPast.Checked
         lblQuantity.Visible = numQuantity.Visible
-    End Sub
-
-    Private Sub cboView_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cboView.SelectedIndexChanged
-        LoadList()
     End Sub
 
     Private Sub txtSearch_TextChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtSearch.TextChanged
@@ -77,11 +97,72 @@ Public Class CounterPage
 
     Private Sub dgvItems_CellClick(ByVal sender As System.Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles dgvItems.CellClick
         If e.RowIndex < 0 Then Return
-        If cboView.SelectedIndex = 0 Then
-            AddToCart(dgvItems.Rows(e.RowIndex))
+        If tglPast.Checked Then
+            ShowPastSale(CInt(dgvItems.Rows(e.RowIndex).Cells("SaleID").Value))
         Else
-            ShowReceipt(CInt(dgvItems.Rows(e.RowIndex).Cells("SaleID").Value))
+            AddToCart(dgvItems.Rows(e.RowIndex))
         End If
+    End Sub
+
+    Private Sub ShowCart()
+        dgvCart.DataSource = cart
+        SetupCartColumns()
+        lblMode.Text = "This sale"
+        lblDiscount.Text = "Discount (one per sale)"
+        lblCash.Text = "Cash received"
+        ShowReferenceBox()
+        UpdateTotals()
+    End Sub
+
+    ' Used for the sale being made and for past sales.
+    Private Sub SetupCartColumns()
+        For Each name As String In New String() {"ItemID", "UnitName", "Price"}
+            If dgvCart.Columns.Contains(name) Then dgvCart.Columns(name).Visible = False
+        Next
+        If Not dgvCart.Columns.Contains("ItemName") Then Return
+        dgvCart.Columns("ItemName").HeaderText = "Item"
+        dgvCart.Columns("ItemName").FillWeight = 170
+        dgvCart.Columns("Quantity").HeaderText = "Qty"
+        dgvCart.Columns("Quantity").FillWeight = 55
+        dgvCart.Columns("Quantity").DefaultCellStyle.Format = "#,##0.##"
+        dgvCart.Columns("Amount").DefaultCellStyle.Format = PesoFormat
+    End Sub
+
+    Private Sub ClearPastSale()
+        pastSaleId = 0
+        dgvCart.DataSource = Nothing
+        lblMode.Text = "Click a past sale to see it"
+        For Each label As Label In New Label() {lblDiscount, lblReference, lblSubtotal, lblLess, lblTotal, lblCash}
+            label.Text = ""
+        Next
+        lblReference.Visible = False
+        txtReference.Visible = False
+        btnReceipt.Enabled = False
+    End Sub
+
+    ' What was sold, the discount and the cash. Nothing can be changed.
+    Private Sub ShowPastSale(ByVal saleId As Integer)
+        Try
+            Dim sale As DataRow = SalesRepository.GetSale(saleId)
+            dgvCart.DataSource = SalesRepository.GetSaleItems(saleId)
+            SetupCartColumns()
+            lblMode.Text = "Sale no. " & saleId.ToString("000000")
+            lblDiscount.Text = "Sold " & CDate(sale("SoldAt")).ToString("MMM d, yyyy h:mm tt") & vbCrLf & "by " & sale("Cashier").ToString()
+            lblSubtotal.Text = "Subtotal: " & Peso(CDec(sale("Subtotal")))
+            Dim kind As String = sale("DiscountKind").ToString()
+            lblLess.Text = DiscountRepository.Describe(kind, CDec(sale("DiscountPercent")), sale("Reference").ToString()) & _
+                If(kind = "None", "", ": " & Peso(CDec(sale("DiscountAmount"))))
+            lblTotal.Text = "Total: " & Peso(CDec(sale("Total")))
+            lblCash.Text = "Cash " & Peso(CDec(sale("Cash"))) & ",  change " & Peso(CDec(sale("Cash")) - CDec(sale("Total")))
+            pastSaleId = saleId
+            btnReceipt.Enabled = True
+        Catch ex As SqlException
+            Db.ShowError(ex)
+        End Try
+    End Sub
+
+    Private Sub btnReceipt_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnReceipt.Click
+        ShowReceipt(pastSaleId)
     End Sub
 
     ' Clicking the same item again adds more of it.
@@ -130,11 +211,17 @@ Public Class CounterPage
 
     Private Sub cboDiscount_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cboDiscount.SelectedIndexChanged
         txtReference.Text = ""
+        ShowReferenceBox()
+        UpdateTotals()
+    End Sub
+
+    ' Senior, PWD and coupons need an ID number or code.
+    Private Sub ShowReferenceBox()
         Dim choice As String = DiscountChoice()
-        lblReference.Text = If(choice = "Coupon", "Coupon code", choice & " ID number")
+        lblReference.Text = If(choice = "Coupon", "Scan the stub or type the coupon code", choice & " ID number")
         lblReference.Visible = (choice = "Senior" OrElse choice = "PWD" OrElse choice = "Coupon")
         txtReference.Visible = lblReference.Visible
-        UpdateTotals()
+        If choice = "Coupon" AndAlso txtReference.CanFocus Then txtReference.Focus() ' a USB scanner types the stub's code here
     End Sub
 
     Private Sub Totals_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtReference.TextChanged, numCash.ValueChanged
@@ -152,7 +239,7 @@ Public Class CounterPage
     End Function
 
     Private Sub UpdateTotals()
-        If cart.Columns.Count = 0 Then Return ' the page is still loading
+        If cart.Columns.Count = 0 OrElse tglPast.Checked Then Return ' still loading, or showing a past sale
         Dim subtotal As Decimal = SalesRepository.SumOf(cart)
         Dim discount As New Discount()
         Try

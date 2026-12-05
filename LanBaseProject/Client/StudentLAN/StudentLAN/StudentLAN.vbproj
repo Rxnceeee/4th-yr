@@ -123,6 +123,14 @@
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icon_addperson_gray.png" />
+    <None Include="Resources\icon_addperson_white.png" />
+    <None Include="Resources\icon_camera_azure.png" />
+    <None Include="Resources\icon_camera_gray.png" />
+    <None Include="Resources\icon_refresh_azure.png" />
+    <None Include="Resources\icon_refresh_gray.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

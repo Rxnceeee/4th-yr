@@ -9,6 +9,9 @@ Public Class QueuePage
     Private WithEvents tmrRefresh As New Timer() With {.Interval = 10000} ' 10 seconds
 
     Private Sub QueuePage_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+
+        Look.AddStyle(btnAdd)
+        Look.AddStyle(btnAddItem, True)
         Try
             cboPatient.DisplayMember = "FullName"
             cboPatient.ValueMember = "PatientID"

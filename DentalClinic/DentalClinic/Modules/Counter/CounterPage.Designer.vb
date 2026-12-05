@@ -20,9 +20,12 @@ Partial Class CounterPage
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.btnReceipt = New Guna.UI2.WinForms.Guna2Button()
+        Me.lblPast = New System.Windows.Forms.Label()
+        Me.tglPast = New Guna.UI2.WinForms.Guna2ToggleSwitch()
+        Me.lblNew = New System.Windows.Forms.Label()
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.txtSearch = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.cboView = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.pnlEntry = New Guna.UI2.WinForms.Guna2Panel()
         Me.lblMode = New System.Windows.Forms.Label()
         Me.dgvCart = New Guna.UI2.WinForms.Guna2DataGridView()
@@ -72,23 +75,6 @@ Partial Class CounterPage
         Me.txtSearch.TabIndex = 1
         Me.txtSearch.PlaceholderText = "Search"
         Me.txtSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        '
-        'cboView
-        '
-        Me.cboView.BorderRadius = 8
-        Me.cboView.BorderColor = System.Drawing.Color.FromArgb(CType(CType(196, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.cboView.Font = New System.Drawing.Font("Segoe UI", 10.5!)
-        Me.cboView.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
-        Me.cboView.BackColor = System.Drawing.Color.Transparent
-        Me.cboView.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cboView.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboView.ItemHeight = 30
-        Me.cboView.Location = New System.Drawing.Point(826, 20)
-        Me.cboView.Name = "cboView"
-        Me.cboView.Size = New System.Drawing.Size(200, 36)
-        Me.cboView.TabIndex = 2
-        Me.cboView.Items.AddRange(New Object() {"Items for sale", "Past sales"})
-        Me.cboView.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         '
         'pnlEntry
         '
@@ -170,6 +156,9 @@ Partial Class CounterPage
         Me.btnRemove.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnRemove.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnRemove.Location = New System.Drawing.Point(20, 218)
+        Me.btnRemove.Image = Global.DentalClinic.My.Resources.Resources.icon_remove_azure
+        Me.btnRemove.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_remove_gray
+        Me.btnRemove.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnRemove.Name = "btnRemove"
         Me.btnRemove.Size = New System.Drawing.Size(175, 34)
         Me.btnRemove.TabIndex = 6
@@ -185,6 +174,9 @@ Partial Class CounterPage
         Me.btnClear.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnClear.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnClear.Location = New System.Drawing.Point(205, 218)
+        Me.btnClear.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_azure
+        Me.btnClear.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_gray
+        Me.btnClear.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(175, 34)
         Me.btnClear.TabIndex = 7
@@ -324,6 +316,9 @@ Partial Class CounterPage
         Me.btnPay.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnPay.ForeColor = System.Drawing.Color.White
         Me.btnPay.Location = New System.Drawing.Point(20, 544)
+        Me.btnPay.Image = Global.DentalClinic.My.Resources.Resources.icon_billing_white
+        Me.btnPay.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_billing_gray
+        Me.btnPay.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnPay.Name = "btnPay"
         Me.btnPay.Size = New System.Drawing.Size(360, 44)
         Me.btnPay.TabIndex = 18
@@ -402,14 +397,78 @@ Partial Class CounterPage
         Me.dgvItems.Size = New System.Drawing.Size(582, 614)
         Me.dgvItems.TabIndex = 22
         '
+        'lblNew
+        '
+        Me.lblNew.BackColor = System.Drawing.Color.Transparent
+        Me.lblNew.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblNew.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
+        Me.lblNew.ForeColor = System.Drawing.Color.FromArgb(CType(CType(76, Byte), Integer), CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer))
+        Me.lblNew.Location = New System.Drawing.Point(824, 26)
+        Me.lblNew.Name = "lblNew"
+        Me.lblNew.Size = New System.Drawing.Size(78, 24)
+        Me.lblNew.Text = "New sale"
+        Me.lblNew.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        '
+        'tglPast
+        '
+        Me.tglPast.Animated = True
+        Me.tglPast.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.tglPast.CheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPast.CheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPast.CheckedState.InnerBorderColor = System.Drawing.Color.White
+        Me.tglPast.CheckedState.InnerColor = System.Drawing.Color.White
+        Me.tglPast.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPast.UncheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPast.UncheckedState.InnerBorderColor = System.Drawing.Color.White
+        Me.tglPast.UncheckedState.InnerColor = System.Drawing.Color.White
+        Me.tglPast.Location = New System.Drawing.Point(910, 27)
+        Me.tglPast.Name = "tglPast"
+        Me.tglPast.Size = New System.Drawing.Size(44, 22)
+        Me.tglPast.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        '
+        'lblPast
+        '
+        Me.lblPast.BackColor = System.Drawing.Color.Transparent
+        Me.lblPast.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblPast.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
+        Me.lblPast.ForeColor = System.Drawing.Color.FromArgb(CType(CType(76, Byte), Integer), CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer))
+        Me.lblPast.Location = New System.Drawing.Point(960, 26)
+        Me.lblPast.Name = "lblPast"
+        Me.lblPast.Size = New System.Drawing.Size(76, 24)
+        Me.lblPast.Text = "Past sales"
+        Me.lblPast.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.lblPast.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        '
+        'btnReceipt
+        '
+        Me.btnReceipt.BorderRadius = 8
+        Me.btnReceipt.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(243, Byte), Integer))
+        Me.btnReceipt.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(130, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(168, Byte), Integer))
+        Me.btnReceipt.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnReceipt.FillColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.btnReceipt.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
+        Me.btnReceipt.ForeColor = System.Drawing.Color.White
+        Me.btnReceipt.Location = New System.Drawing.Point(20, 544)
+        Me.btnReceipt.Image = Global.DentalClinic.My.Resources.Resources.icon_print_white
+        Me.btnReceipt.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_print_gray
+        Me.btnReceipt.ImageOffset = New System.Drawing.Point(-4, 0)
+        Me.btnReceipt.Name = "btnReceipt"
+        Me.btnReceipt.Size = New System.Drawing.Size(360, 44)
+        Me.btnReceipt.Text = "Print receipt"
+        Me.btnReceipt.Visible = False
+        Me.pnlEntry.Controls.Add(Me.btnReceipt)
+        '
         'CounterPage
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(240, Byte), Integer), CType(CType(248, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Controls.Add(Me.lblPast)
+        Me.Controls.Add(Me.tglPast)
+        Me.Controls.Add(Me.lblNew)
         Me.Controls.Add(Me.lblTitle)
         Me.Controls.Add(Me.txtSearch)
-        Me.Controls.Add(Me.cboView)
         Me.Controls.Add(Me.pnlEntry)
         Me.Controls.Add(Me.lblHint)
         Me.Controls.Add(Me.lblQuantity)
@@ -428,7 +487,6 @@ Partial Class CounterPage
     End Sub
     Friend WithEvents lblTitle As System.Windows.Forms.Label
     Friend WithEvents txtSearch As Guna.UI2.WinForms.Guna2TextBox
-    Friend WithEvents cboView As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents pnlEntry As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents lblMode As System.Windows.Forms.Label
     Friend WithEvents dgvCart As Guna.UI2.WinForms.Guna2DataGridView
@@ -449,5 +507,13 @@ Partial Class CounterPage
     Friend WithEvents lblQuantity As System.Windows.Forms.Label
     Friend WithEvents numQuantity As Guna.UI2.WinForms.Guna2NumericUpDown
     Friend WithEvents dgvItems As Guna.UI2.WinForms.Guna2DataGridView
+
+    Friend WithEvents lblNew As System.Windows.Forms.Label
+
+    Friend WithEvents tglPast As Guna.UI2.WinForms.Guna2ToggleSwitch
+
+    Friend WithEvents lblPast As System.Windows.Forms.Label
+
+    Friend WithEvents btnReceipt As Guna.UI2.WinForms.Guna2Button
 
 End Class

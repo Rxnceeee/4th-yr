@@ -105,6 +105,9 @@ Partial Class ExpiredForm
         Me.btnDelete.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnDelete.ForeColor = System.Drawing.Color.White
         Me.btnDelete.Location = New System.Drawing.Point(556, 466)
+        Me.btnDelete.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_white
+        Me.btnDelete.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_delete_gray
+        Me.btnDelete.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnDelete.Name = "btnDelete"
         Me.btnDelete.Size = New System.Drawing.Size(180, 38)
         Me.btnDelete.TabIndex = 4

@@ -1,16 +1,21 @@
 ﻿Imports System.Data.SqlClient
 
-' Admin and staff: bill the visits that were sent to billing.
+' Admin and staff: bill the visits that were sent to billing, and look back at paid bills.
 Public Class BillingPage
 
     Private Const VatLimit As Decimal = 3000000D ' yearly sales in pesos
+    Private ReadOnly OnColor As Color = Color.FromArgb(0, 120, 212)
+    Private ReadOnly OffColor As Color = Color.FromArgb(76, 99, 122)
 
     Private selectedId As Integer = 0 ' the visit being billed
+    Private paidBillId As Integer = 0 ' the paid bill being shown
     Private birthDate As Date
     Private items As DataTable
     Private services As DataTable
 
     Private Sub BillingPage_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+
+        Look.AddStyle(btnAddItem, True)
         ClearBill()
         Try
             services = BillingRepository.GetServices()
@@ -24,16 +29,39 @@ Public Class BillingPage
             Db.ShowError(ex)
             Return
         End Try
-        cboService.Visible = VisitRepository.CanAdd("For billing")
+        ShowView() ' this also loads the list
+    End Sub
+
+    ' The switch at the top: bills to pay, or bills already paid.
+    Private Sub tglPaid_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles tglPaid.CheckedChanged
+        ShowView()
+    End Sub
+
+    Private Sub lblUnpaid_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lblUnpaid.Click
+        tglPaid.Checked = False
+    End Sub
+
+    Private Sub lblPaid_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lblPaid.Click
+        tglPaid.Checked = True
+    End Sub
+
+    Private Sub ShowView()
+        Dim paid As Boolean = tglPaid.Checked
+        lblUnpaid.ForeColor = If(paid, OffColor, OnColor)
+        lblPaid.ForeColor = If(paid, OnColor, OffColor)
+        cboService.Visible = Not paid AndAlso VisitRepository.CanAdd("For billing")
         btnAddItem.Visible = cboService.Visible
-        cboView.SelectedIndex = 0 ' this also loads the list
+        cboDiscount.Visible = Not paid
+        btnPay.Visible = Not paid
+        btnReceipt.Visible = paid
+        LoadList()
     End Sub
 
     Private Sub LoadList()
         ClearBill()
         Try
             dgvBills.DataSource = Nothing
-            If cboView.SelectedIndex = 0 Then
+            If Not tglPaid.Checked Then
                 dgvBills.DataSource = BillingRepository.GetUnpaid()
                 For Each name As String In New String() {"QueueID", "BirthDate"}
                     dgvBills.Columns(name).Visible = False
@@ -70,12 +98,13 @@ Public Class BillingPage
             "Last 12 months: " & Peso(sales) & " of " & Peso(VatLimit)
     End Sub
 
-    Private Sub cboView_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cboView.SelectedIndexChanged
-        LoadList()
-    End Sub
-
     Private Sub dgvBills_CellClick(ByVal sender As System.Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles dgvBills.CellClick
-        If e.RowIndex >= 0 AndAlso cboView.SelectedIndex = 0 Then SelectRow(dgvBills.Rows(e.RowIndex))
+        If e.RowIndex < 0 Then Return
+        If tglPaid.Checked Then
+            ShowPaidBill(dgvBills.Rows(e.RowIndex))
+        Else
+            SelectRow(dgvBills.Rows(e.RowIndex))
+        End If
     End Sub
 
     ' Shows the patient's bill. The senior discount is chosen by itself at age 60 and up.
@@ -94,6 +123,28 @@ Public Class BillingPage
         End Try
     End Sub
 
+    ' The services availed on a paid bill. Nothing can be changed.
+    Private Sub ShowPaidBill(ByVal row As DataGridViewRow)
+        Try
+            Dim billId As Integer = CInt(row.Cells("BillID").Value)
+            Dim bill As DataRow = BillingRepository.GetBill(billId)
+            paidBillId = billId
+            btnReceipt.Enabled = True
+            items = BillingRepository.GetBillItems(billId)
+            ShowItems()
+            lblMode.Text = bill("FullName").ToString()
+            lblDiscount.Text = "Bill no. " & billId & ", paid " & CDate(bill("PaidAt")).ToString("MMM d, yyyy h:mm tt") & vbCrLf & "by " & bill("PaidBy").ToString() & _
+                If(IsDBNull(bill("Cash")), "", vbCrLf & "Cash " & Peso(CDec(bill("Cash"))) & ",  change " & Peso(CDec(bill("Cash")) - CDec(bill("Total"))))
+            lblSubtotal.Text = "Subtotal: " & Peso(CDec(bill("Subtotal")))
+            Dim kind As String = bill("DiscountKind").ToString()
+            lblLess.Text = DiscountRepository.Describe(kind, CDec(bill("DiscountPercent")), bill("Reference").ToString()) & _
+                If(kind = "None", "", ": " & Peso(CDec(bill("DiscountAmount"))))
+            lblTotal.Text = "Total: " & Peso(CDec(bill("Total")))
+        Catch ex As SqlException
+            Db.ShowError(ex)
+        End Try
+    End Sub
+
     Private Sub LoadItems()
         items.Rows.Clear()
         For Each row As DataRow In VisitRepository.GetItems(selectedId).Rows
@@ -102,22 +153,34 @@ Public Class BillingPage
         UpdateTotals()
     End Sub
 
-    Private Sub ClearBill()
-        selectedId = 0
-        items = New DataTable()
-        items.Columns.Add("ServiceID", GetType(Integer))
-        items.Columns.Add("ServiceName", GetType(String))
-        items.Columns.Add("Price", GetType(Decimal))
+    Private Sub ShowItems()
         dgvItems.DataSource = items
         dgvItems.Columns("ServiceID").Visible = False
         dgvItems.Columns("ServiceName").HeaderText = "Service"
         dgvItems.Columns("Price").DefaultCellStyle.Format = PesoFormat
-        lblMode.Text = "Click a patient to bill"
+    End Sub
+
+    Private Sub ClearBill()
+        selectedId = 0
+        paidBillId = 0
+        btnReceipt.Enabled = False
+        items = New DataTable()
+        items.Columns.Add("ServiceID", GetType(Integer))
+        items.Columns.Add("ServiceName", GetType(String))
+        items.Columns.Add("Price", GetType(Decimal))
+        ShowItems()
+        lblMode.Text = If(tglPaid.Checked, "Click a paid bill to see its services", "Click a patient to bill")
+        lblDiscount.Text = If(tglPaid.Checked, "", "Discount (one per bill)")
         txtReference.Text = ""
         If cboDiscount.Items.Count > 0 Then cboDiscount.SelectedIndex = 0
         btnAddItem.Enabled = False
         btnPay.Enabled = False
         UpdateTotals()
+        If tglPaid.Checked Then
+            lblSubtotal.Text = ""
+            lblLess.Text = ""
+            lblTotal.Text = ""
+        End If
     End Sub
 
     ' Services stay on the bill once they are added, so ask first.
@@ -138,9 +201,10 @@ Public Class BillingPage
     Private Sub cboDiscount_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cboDiscount.SelectedIndexChanged
         txtReference.Text = ""
         Dim choice As String = DiscountChoice()
-        lblReference.Text = If(choice = "Coupon", "Coupon code", choice & " ID number")
+        lblReference.Text = If(choice = "Coupon", "Scan the stub or type the coupon code", choice & " ID number")
         lblReference.Visible = (choice = "Senior" OrElse choice = "PWD" OrElse choice = "Coupon")
         txtReference.Visible = lblReference.Visible
+        If choice = "Coupon" AndAlso txtReference.CanFocus Then txtReference.Focus() ' a USB scanner types the stub's code here
         UpdateTotals()
     End Sub
 
@@ -176,10 +240,17 @@ Public Class BillingPage
             Dim discount As Discount = CurrentDiscount()
             If PayProblem(discount) <> "" Then
                 MessageBox.Show(PayProblem(discount), "Dental Clinic")
-            ElseIf MessageBox.Show(lblMode.Text & vbCrLf & lblTotal.Text & vbCrLf & vbCrLf & "Has this been paid?", "Dental Clinic", _
-                                   MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
-                Pay(discount)
+                Return
             End If
+            Dim subtotal As Decimal = BillingRepository.SumOf(items)
+            Dim cash As Decimal
+            Using form As New PaymentForm()
+                form.PatientName = lblMode.Text
+                form.AmountDue = subtotal - discount.AmountFor(subtotal)
+                If form.ShowDialog() <> DialogResult.OK Then Return
+                cash = form.Cash
+            End Using
+            ShowReceipt(Pay(discount, cash))
         Catch ex As SqlException
             Db.ShowError(ex)
         End Try
@@ -190,9 +261,22 @@ Public Class BillingPage
         Return discount.Problem
     End Function
 
-    Private Sub Pay(ByVal discount As Discount)
-        BillingRepository.Pay(selectedId, items, discount)
+    ' Saves the bill and returns its number.
+    Private Function Pay(ByVal discount As Discount, ByVal cash As Decimal) As Integer
+        Dim billId As Integer = BillingRepository.Pay(selectedId, items, discount, cash)
         LoadList()
+        Return billId
+    End Function
+
+    Private Sub btnReceipt_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnReceipt.Click
+        If paidBillId <> 0 Then ShowReceipt(paidBillId)
+    End Sub
+
+    Private Sub ShowReceipt(ByVal billId As Integer)
+        Using form As New ReceiptForm()
+            form.BillId = billId
+            form.ShowDialog()
+        End Using
     End Sub
 
     Private Sub Grids_DataBindingComplete(ByVal sender As System.Object, ByVal e As System.Windows.Forms.DataGridViewBindingCompleteEventArgs) Handles dgvBills.DataBindingComplete, dgvItems.DataBindingComplete

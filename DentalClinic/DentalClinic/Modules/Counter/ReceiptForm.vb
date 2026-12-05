@@ -5,12 +5,13 @@ Imports System.Drawing.Printing
 Public Class ReceiptForm
 
     Public SaleId As Integer
+    Public BillId As Integer ' set this instead of SaleId for a patient bill
     Private lines() As String
     Private nextLine As Integer
 
     Private Sub ReceiptForm_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
         Try
-            lblReceipt.Text = Receipt.BuildText(SaleId)
+            lblReceipt.Text = If(BillId <> 0, Receipt.BuildBillText(BillId), Receipt.BuildText(SaleId))
         Catch ex As SqlException
             Db.ShowError(ex)
             btnPrint.Enabled = False
@@ -20,7 +21,8 @@ Public Class ReceiptForm
     Private Sub btnPrint_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnPrint.Click
         Using document As PrintDocument = CreateDocument()
             If Not document.PrinterSettings.IsValid Then
-                MessageBox.Show("No printer is set up on this PC. The sale is saved, so you can print the receipt later from Past sales.", "Dental Clinic")
+                MessageBox.Show(If(BillId <> 0, "No printer is set up on this PC. The payment is saved, so you can print the receipt later from Paid bills.", _
+                                   "No printer is set up on this PC. The sale is saved, so you can print the receipt later from Past sales."), "Dental Clinic")
                 Return
             End If
             Try
@@ -33,7 +35,7 @@ Public Class ReceiptForm
 
     Private Function CreateDocument() As PrintDocument
         Dim document As New PrintDocument()
-        document.DocumentName = "Receipt " & SaleId
+        document.DocumentName = If(BillId <> 0, "Bill " & BillId, "Receipt " & SaleId)
         lines = lblReceipt.Text.Split(New String() {vbCrLf}, StringSplitOptions.None)
         nextLine = 0
         AddHandler document.PrintPage, AddressOf PrintPage

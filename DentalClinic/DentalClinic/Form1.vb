@@ -1,10 +1,16 @@
 ﻿Public Class Form1
 
+    Private firstMenuTop As Integer ' where the first menu button goes
+    Private menuTop As Integer
+
     Private Sub Form1_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
         ' The window cannot be resized, so make it fit on smaller screens.
+        lblBrand.Text = ClinicName
+        lblTagline.Text = ClinicTagline
         Dim area As Rectangle = Screen.FromControl(Me).WorkingArea
         Me.Size = New Size(Math.Min(Me.Width, area.Width), Math.Min(Me.Height, area.Height))
         Me.CenterToScreen()
+        firstMenuTop = btnQueue.Top
         If Not ConnectToServer() OrElse Not Login() Then Me.Close()
     End Sub
 
@@ -29,28 +35,45 @@
         lblUserName.Text = CurrentUserName
         lblUserRole.Text = CurrentRole
         lblInitials.Text = Initials(CurrentUserName)
-        btnUsers.Visible = (CurrentRole = "Admin")
-        btnServices.Visible = (CurrentRole = "Admin")
-        btnDiscounts.Visible = (CurrentRole = "Admin")
-        btnBilling.Visible = (CurrentRole = "Admin" OrElse CurrentRole = "Staff")
         btnQueue.Text = If(CurrentRole = "Patient", "My bookings", "Queue")
-        btnInventory.Visible = (CurrentRole = "Admin" OrElse CurrentRole = "Staff")
-        btnCounter.Visible = (CurrentRole = "Admin" OrElse CurrentRole = "Staff")
-        btnTreatment.Visible = (CurrentRole = "Dentist") ' same place as Billing, which dentists do not see
         btnPatients.Text = If(CurrentRole = "Patient", "My profile", "Patients")
-        ' Patients start on their profile, dentists on their current patient, everyone else on the queue.
+        Dim admin As Boolean = (CurrentRole = "Admin")
+        Dim desk As Boolean = admin OrElse CurrentRole = "Staff"
+        menuTop = firstMenuTop
+        ShowMenu(btnDashboard, admin)
+        ShowMenu(btnQueue, True)
+        ShowMenu(btnPatients, True)
+        ShowMenu(btnBilling, desk)
+        ShowMenu(btnTreatment, CurrentRole = "Dentist")
+        ShowMenu(btnCounter, desk)
+        ShowMenu(btnInventory, desk)
+        ShowMenu(btnServices, admin)
+        ShowMenu(btnDiscounts, admin)
+        ShowMenu(btnUsers, admin)
+        ' Patients start on their profile, dentists on their current patient, admins on the dashboard, staff on the queue.
         If CurrentRole = "Patient" Then
             btnPatients.Checked = True
             ShowPatients()
         ElseIf CurrentRole = "Dentist" Then
             btnTreatment.Checked = True
             ShowPage(New TreatmentPage())
+        ElseIf admin Then
+            btnDashboard.Checked = True
+            ShowPage(New DashboardPage())
         Else
             btnQueue.Checked = True
             ShowQueue()
         End If
         Return True
     End Function
+
+    ' The menu buttons a user can see are stacked from the top, so hidden ones leave no gap.
+    Private Sub ShowMenu(ByVal button As Control, ByVal show As Boolean)
+        button.Visible = show
+        If Not show Then Return
+        button.Top = menuTop
+        menuTop += 52
+    End Sub
 
     ' "Ana Santos" becomes "AS".
     Private Function Initials(ByVal name As String) As String
@@ -100,6 +123,10 @@
 
     Private Sub btnTreatment_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnTreatment.Click
         ShowPage(New TreatmentPage())
+    End Sub
+
+    Private Sub btnDashboard_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnDashboard.Click
+        ShowPage(New DashboardPage())
     End Sub
 
     Private Sub btnCounter_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnCounter.Click

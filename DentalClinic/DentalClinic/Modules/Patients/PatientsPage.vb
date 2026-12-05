@@ -95,6 +95,7 @@ Public Class PatientsPage
         txtNotes.Text = row.Cells("Notes").Value.ToString()
         lblMode.Text = If(canEdit, "Edit patient", "Patient details")
         btnSave.Text = "Save changes"
+        Look.EditStyle(btnSave)
         btnDelete.Enabled = True
         btnPatientLogin.Enabled = True
         btnHistory.Enabled = True
@@ -108,6 +109,7 @@ Public Class PatientsPage
         txtNotes.Text = ""
         lblMode.Text = If(canEdit, "Add a patient", "Patient details")
         btnSave.Text = "Add patient"
+        Look.AddStyle(btnSave)
         btnDelete.Enabled = False
         btnPatientLogin.Enabled = False
         btnHistory.Enabled = False

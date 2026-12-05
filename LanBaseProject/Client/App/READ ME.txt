@@ -1,0 +1,8 @@
+Student LAN program, built Dec 5, 2026 2:46 PM.
+
+1. Copy this whole App folder to the client PC.
+2. On the client PC, run Client\Setup-Client.cmd once.
+3. Double-click StudentLAN.exe.
+
+Keep the three files together. VB 2010 is not needed on the client PC.
+If the database password changes, run Build-App.cmd on the server PC again and copy this folder again.

@@ -8,6 +8,8 @@ Public Class TreatmentPage
     Private WithEvents tmrRefresh As New Timer()
 
     Private Sub TreatmentPage_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+
+        Look.AddStyle(btnAddItem, True)
         Try
             cboService.DisplayMember = "Label"
             cboService.ValueMember = "ServiceID"

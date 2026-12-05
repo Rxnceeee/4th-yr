@@ -28,6 +28,7 @@ Partial Class DiscountsPage
         Me.txtName = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblCode = New System.Windows.Forms.Label()
         Me.txtCode = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.txtStubs = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblPercent = New System.Windows.Forms.Label()
         Me.numPercent = New Guna.UI2.WinForms.Guna2NumericUpDown()
         Me.lblMinimum = New System.Windows.Forms.Label()
@@ -40,10 +41,13 @@ Partial Class DiscountsPage
         Me.lblStatus = New System.Windows.Forms.Label()
         Me.cboStatus = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.lblEnd = New System.Windows.Forms.Label()
+        Me.lblStubsNote = New System.Windows.Forms.Label()
+        Me.lblStubs = New System.Windows.Forms.Label()
         Me.dtpEnd = New Guna.UI2.WinForms.Guna2DateTimePicker()
         Me.cboEndTime = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.btnSave = New Guna.UI2.WinForms.Guna2Button()
         Me.btnClear = New Guna.UI2.WinForms.Guna2Button()
+        Me.btnStubs = New Guna.UI2.WinForms.Guna2Button()
         Me.dgvDiscounts = New Guna.UI2.WinForms.Guna2DataGridView()
         Me.pnlEntry.SuspendLayout()
         CType(Me.dgvDiscounts, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -58,7 +62,7 @@ Partial Class DiscountsPage
         Me.lblTitle.Location = New System.Drawing.Point(20, 18)
         Me.lblTitle.Name = "lblTitle"
         Me.lblTitle.TabIndex = 0
-        Me.lblTitle.Text = "Coupons and sales"
+        Me.lblTitle.Text = "Discounts"
         '
         'pnlEntry
         '
@@ -67,6 +71,7 @@ Partial Class DiscountsPage
         Me.pnlEntry.Controls.Add(Me.txtName)
         Me.pnlEntry.Controls.Add(Me.lblCode)
         Me.pnlEntry.Controls.Add(Me.txtCode)
+        Me.pnlEntry.Controls.Add(Me.txtStubs)
         Me.pnlEntry.Controls.Add(Me.lblPercent)
         Me.pnlEntry.Controls.Add(Me.numPercent)
         Me.pnlEntry.Controls.Add(Me.lblMinimum)
@@ -79,10 +84,13 @@ Partial Class DiscountsPage
         Me.pnlEntry.Controls.Add(Me.lblStatus)
         Me.pnlEntry.Controls.Add(Me.cboStatus)
         Me.pnlEntry.Controls.Add(Me.lblEnd)
+        Me.pnlEntry.Controls.Add(Me.lblStubsNote)
+        Me.pnlEntry.Controls.Add(Me.lblStubs)
         Me.pnlEntry.Controls.Add(Me.dtpEnd)
         Me.pnlEntry.Controls.Add(Me.cboEndTime)
         Me.pnlEntry.Controls.Add(Me.btnSave)
         Me.pnlEntry.Controls.Add(Me.btnClear)
+        Me.pnlEntry.Controls.Add(Me.btnStubs)
         Me.pnlEntry.BackColor = System.Drawing.Color.Transparent
         Me.pnlEntry.BorderRadius = 12
         Me.pnlEntry.FillColor = System.Drawing.Color.White
@@ -136,7 +144,21 @@ Partial Class DiscountsPage
         Me.lblCode.Location = New System.Drawing.Point(18, 113)
         Me.lblCode.Name = "lblCode"
         Me.lblCode.TabIndex = 5
-        Me.lblCode.Text = "Coupon code (leave empty for a sale)"
+        Me.lblCode.Text = "Coupon code (empty for a sale or stubs)"
+        '
+        'txtStubs
+        '
+        Me.txtStubs.BorderRadius = 8
+        Me.txtStubs.BorderColor = System.Drawing.Color.FromArgb(CType(CType(196, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(238, Byte), Integer))
+        Me.txtStubs.Font = New System.Drawing.Font("Segoe UI", 10.5!)
+        Me.txtStubs.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
+        Me.txtStubs.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.txtStubs.Location = New System.Drawing.Point(20, 456)
+        Me.txtStubs.Name = "txtStubs"
+        Me.txtStubs.Size = New System.Drawing.Size(141, 36)
+        Me.txtStubs.TabIndex = 31
+        Me.txtStubs.MaxLength = 4
+        Me.txtStubs.PlaceholderText = "0"
         '
         'txtCode
         '
@@ -304,6 +326,29 @@ Partial Class DiscountsPage
         Me.cboStatus.TabIndex = 17
         Me.cboStatus.Items.AddRange(New Object() {"Active", "Disabled"})
         '
+        'lblStubs
+        '
+        Me.lblStubs.AutoSize = True
+        Me.lblStubs.BackColor = System.Drawing.Color.Transparent
+        Me.lblStubs.Font = New System.Drawing.Font("Segoe UI", 10!)
+        Me.lblStubs.ForeColor = System.Drawing.Color.FromArgb(CType(CType(76, Byte), Integer), CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer))
+        Me.lblStubs.Location = New System.Drawing.Point(18, 433)
+        Me.lblStubs.Name = "lblStubs"
+        Me.lblStubs.TabIndex = 30
+        Me.lblStubs.Text = "Stubs to print (pcs)"
+        '
+        'lblStubsNote
+        '
+        Me.lblStubsNote.AutoSize = True
+        Me.lblStubsNote.BackColor = System.Drawing.Color.Transparent
+        Me.lblStubsNote.Font = New System.Drawing.Font("Segoe UI", 9!)
+        Me.lblStubsNote.ForeColor = System.Drawing.Color.FromArgb(CType(CType(76, Byte), Integer), CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer))
+        Me.lblStubsNote.Location = New System.Drawing.Point(166, 458)
+        Me.lblStubsNote.Name = "lblStubsNote"
+        Me.lblStubsNote.TabIndex = 32
+        Me.lblStubsNote.Text = ""
+        Me.lblStubsNote.MaximumSize = New System.Drawing.Size(150, 0)
+        '
         'lblEnd
         '
         Me.lblEnd.AutoSize = True
@@ -356,11 +401,33 @@ Partial Class DiscountsPage
         Me.btnSave.FillColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
         Me.btnSave.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(20, 452)
+        Me.btnSave.Location = New System.Drawing.Point(20, 512)
+        Me.btnSave.Image = Global.DentalClinic.My.Resources.Resources.icon_save_white
+        Me.btnSave.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_save_gray
+        Me.btnSave.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(290, 40)
         Me.btnSave.TabIndex = 21
         Me.btnSave.Text = "Add discount"
+        '
+        'btnStubs
+        '
+        Me.btnStubs.BorderRadius = 8
+        Me.btnStubs.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(243, Byte), Integer))
+        Me.btnStubs.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(130, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(168, Byte), Integer))
+        Me.btnStubs.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnStubs.FillColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(254, Byte), Integer))
+        Me.btnStubs.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
+        Me.btnStubs.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
+        Me.btnStubs.Location = New System.Drawing.Point(20, 610)
+        Me.btnStubs.Image = Global.DentalClinic.My.Resources.Resources.icon_print_azure
+        Me.btnStubs.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_print_gray
+        Me.btnStubs.ImageOffset = New System.Drawing.Point(-4, 0)
+        Me.btnStubs.Name = "btnStubs"
+        Me.btnStubs.Size = New System.Drawing.Size(290, 38)
+        Me.btnStubs.TabIndex = 33
+        Me.btnStubs.Text = "Stubs and printing"
+        Me.btnStubs.Visible = False
         '
         'btnClear
         '
@@ -371,7 +438,10 @@ Partial Class DiscountsPage
         Me.btnClear.FillColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(242, Byte), Integer), CType(CType(254, Byte), Integer))
         Me.btnClear.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnClear.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
-        Me.btnClear.Location = New System.Drawing.Point(20, 502)
+        Me.btnClear.Location = New System.Drawing.Point(20, 562)
+        Me.btnClear.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_azure
+        Me.btnClear.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_clear_gray
+        Me.btnClear.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnClear.Name = "btnClear"
         Me.btnClear.Size = New System.Drawing.Size(290, 38)
         Me.btnClear.TabIndex = 22
@@ -449,6 +519,7 @@ Partial Class DiscountsPage
     Friend WithEvents txtName As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblCode As System.Windows.Forms.Label
     Friend WithEvents txtCode As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents txtStubs As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents lblPercent As System.Windows.Forms.Label
     Friend WithEvents numPercent As Guna.UI2.WinForms.Guna2NumericUpDown
     Friend WithEvents lblMinimum As System.Windows.Forms.Label
@@ -461,10 +532,13 @@ Partial Class DiscountsPage
     Friend WithEvents lblStatus As System.Windows.Forms.Label
     Friend WithEvents cboStatus As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents lblEnd As System.Windows.Forms.Label
+    Friend WithEvents lblStubsNote As System.Windows.Forms.Label
+    Friend WithEvents lblStubs As System.Windows.Forms.Label
     Friend WithEvents dtpEnd As Guna.UI2.WinForms.Guna2DateTimePicker
     Friend WithEvents cboEndTime As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents btnSave As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnClear As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents btnStubs As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents dgvDiscounts As Guna.UI2.WinForms.Guna2DataGridView
 
     Friend WithEvents txtSearch As Guna.UI2.WinForms.Guna2TextBox

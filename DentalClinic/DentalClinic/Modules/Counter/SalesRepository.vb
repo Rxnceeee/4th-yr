@@ -36,6 +36,7 @@ Module SalesRepository
         args.Add(New SqlParameter("@discount", amount))
         args.Add(New SqlParameter("@total", subtotal - amount))
         args.Add(New SqlParameter("@cash", cash))
+        args.Add(New SqlParameter("@stub", discount.StubId))
         args.Add(New SqlParameter("@user", CurrentUserId))
 
         Dim result As DataTable = Db.GetTable("SET NOCOUNT ON; SET XACT_ABORT ON; BEGIN TRAN; " & _
@@ -44,6 +45,8 @@ Module SalesRepository
             "INSERT INTO Sales (Subtotal, DiscountKind, DiscountID, Reference, DiscountPercent, DiscountAmount, Total, Cash, UserID) " & _
             "VALUES (@subtotal, @kind, NULLIF(@discountId, 0), @reference, @percent, @discount, @total, @cash, @user); " & _
             "SET @sale = SCOPE_IDENTITY(); " & _
+            "IF @stub <> 0 BEGIN UPDATE DiscountStubs SET UsedAt = GETDATE(), SaleID = @sale WHERE StubID = @stub AND UsedAt IS NULL AND PrintedAt IS NOT NULL; " & _
+            "IF @@ROWCOUNT = 0 BEGIN ROLLBACK; THROW 50001, 'This stub was already used. Scan another stub or choose no discount.', 1; END; END; " & _
             "INSERT INTO SaleItems (SaleID, ItemID, ItemName, UnitName, Quantity, Price, Amount) VALUES " & rows.ToString() & "; " & _
             "INSERT INTO @needed SELECT ItemID, SUM(Quantity) FROM SaleItems WHERE SaleID = @sale GROUP BY ItemID; " & _
             "IF EXISTS (SELECT 1 FROM @needed n WHERE n.Quantity > ISNULL((SELECT SUM(m.Quantity) FROM StockMoves m " & _

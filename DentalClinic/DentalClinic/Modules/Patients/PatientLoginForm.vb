@@ -7,6 +7,7 @@ Public Class PatientLoginForm
     Public PatientName As String = ""
 
     Private Sub PatientLoginForm_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+        PasswordEye.Add(txtPassword)
         lblMode.Text = PatientName
         Try
             txtUsername.Text = UserRepository.GetPatientUsername(PatientId)

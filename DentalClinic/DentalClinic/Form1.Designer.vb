@@ -20,9 +20,12 @@ Partial Class Form1
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.lblTagline = New System.Windows.Forms.Label()
+        Me.picLogo = New System.Windows.Forms.PictureBox()
         Me.pnlContent = New System.Windows.Forms.Panel()
         Me.pnlSide = New Guna.UI2.WinForms.Guna2GradientPanel()
         Me.lblBrand = New System.Windows.Forms.Label()
+        Me.btnDashboard = New Guna.UI2.WinForms.Guna2Button()
         Me.btnQueue = New Guna.UI2.WinForms.Guna2Button()
         Me.btnPatients = New Guna.UI2.WinForms.Guna2Button()
         Me.btnBilling = New Guna.UI2.WinForms.Guna2Button()
@@ -54,6 +57,7 @@ Partial Class Form1
         'pnlSide
         '
         Me.pnlSide.Controls.Add(Me.lblBrand)
+        Me.pnlSide.Controls.Add(Me.btnDashboard)
         Me.pnlSide.Controls.Add(Me.btnQueue)
         Me.pnlSide.Controls.Add(Me.btnPatients)
         Me.pnlSide.Controls.Add(Me.btnBilling)
@@ -76,14 +80,42 @@ Partial Class Form1
         '
         'lblBrand
         '
-        Me.lblBrand.AutoSize = True
+        Me.lblBrand.AutoEllipsis = True
+        Me.lblBrand.UseMnemonic = False
+        Me.lblBrand.Size = New System.Drawing.Size(150, 30)
         Me.lblBrand.BackColor = System.Drawing.Color.Transparent
-        Me.lblBrand.Font = New System.Drawing.Font("Segoe UI Semibold", 18!)
+        Me.lblBrand.Font = New System.Drawing.Font("Segoe UI Semibold", 15!)
         Me.lblBrand.ForeColor = System.Drawing.Color.White
-        Me.lblBrand.Location = New System.Drawing.Point(18, 26)
+        Me.lblBrand.Location = New System.Drawing.Point(68, 19)
         Me.lblBrand.Name = "lblBrand"
         Me.lblBrand.TabIndex = 2
         Me.lblBrand.Text = "Dental Clinic"
+        '
+        'btnDashboard
+        '
+        Me.btnDashboard.BackColor = System.Drawing.Color.Transparent
+        Me.btnDashboard.BorderRadius = 10
+        Me.btnDashboard.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(243, Byte), Integer))
+        Me.btnDashboard.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(130, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(168, Byte), Integer))
+        Me.btnDashboard.ButtonMode = Guna.UI2.WinForms.Enums.ButtonMode.RadioButton
+        Me.btnDashboard.CheckedState.FillColor = System.Drawing.Color.White
+        Me.btnDashboard.CheckedState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.btnDashboard.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnDashboard.FillColor = System.Drawing.Color.Transparent
+        Me.btnDashboard.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
+        Me.btnDashboard.ForeColor = System.Drawing.Color.White
+        Me.btnDashboard.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnDashboard.Location = New System.Drawing.Point(14, 92)
+        Me.btnDashboard.Image = Global.DentalClinic.My.Resources.Resources.icon_dashboard_white
+        Me.btnDashboard.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_dashboard_gray
+        Me.btnDashboard.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_dashboard_azure
+        Me.btnDashboard.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnDashboard.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnDashboard.TextOffset = New System.Drawing.Point(14, 0)
+        Me.btnDashboard.Name = "btnDashboard"
+        Me.btnDashboard.Size = New System.Drawing.Size(202, 46)
+        Me.btnDashboard.TabIndex = 3
+        Me.btnDashboard.Text = "Dashboard"
         '
         'btnQueue
         '
@@ -99,8 +131,13 @@ Partial Class Form1
         Me.btnQueue.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnQueue.ForeColor = System.Drawing.Color.White
         Me.btnQueue.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnQueue.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnQueue.Location = New System.Drawing.Point(14, 92)
+        Me.btnQueue.Image = Global.DentalClinic.My.Resources.Resources.icon_queue_white
+        Me.btnQueue.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_queue_gray
+        Me.btnQueue.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_queue_azure
+        Me.btnQueue.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnQueue.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnQueue.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnQueue.Name = "btnQueue"
         Me.btnQueue.Size = New System.Drawing.Size(202, 46)
         Me.btnQueue.TabIndex = 3
@@ -120,8 +157,13 @@ Partial Class Form1
         Me.btnPatients.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnPatients.ForeColor = System.Drawing.Color.White
         Me.btnPatients.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnPatients.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnPatients.Location = New System.Drawing.Point(14, 144)
+        Me.btnPatients.Image = Global.DentalClinic.My.Resources.Resources.icon_patients_white
+        Me.btnPatients.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_patients_gray
+        Me.btnPatients.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_patients_azure
+        Me.btnPatients.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnPatients.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnPatients.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnPatients.Name = "btnPatients"
         Me.btnPatients.Size = New System.Drawing.Size(202, 46)
         Me.btnPatients.TabIndex = 4
@@ -141,8 +183,13 @@ Partial Class Form1
         Me.btnBilling.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnBilling.ForeColor = System.Drawing.Color.White
         Me.btnBilling.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnBilling.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnBilling.Location = New System.Drawing.Point(14, 196)
+        Me.btnBilling.Image = Global.DentalClinic.My.Resources.Resources.icon_billing_white
+        Me.btnBilling.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_billing_gray
+        Me.btnBilling.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_billing_azure
+        Me.btnBilling.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnBilling.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnBilling.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnBilling.Name = "btnBilling"
         Me.btnBilling.Size = New System.Drawing.Size(202, 46)
         Me.btnBilling.TabIndex = 5
@@ -162,8 +209,13 @@ Partial Class Form1
         Me.btnTreatment.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnTreatment.ForeColor = System.Drawing.Color.White
         Me.btnTreatment.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnTreatment.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnTreatment.Location = New System.Drawing.Point(14, 196)
+        Me.btnTreatment.Image = Global.DentalClinic.My.Resources.Resources.icon_mypatient_white
+        Me.btnTreatment.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_mypatient_gray
+        Me.btnTreatment.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_mypatient_azure
+        Me.btnTreatment.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnTreatment.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnTreatment.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnTreatment.Name = "btnTreatment"
         Me.btnTreatment.Size = New System.Drawing.Size(202, 46)
         Me.btnTreatment.TabIndex = 6
@@ -183,8 +235,13 @@ Partial Class Form1
         Me.btnCounter.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnCounter.ForeColor = System.Drawing.Color.White
         Me.btnCounter.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnCounter.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnCounter.Location = New System.Drawing.Point(14, 248)
+        Me.btnCounter.Image = Global.DentalClinic.My.Resources.Resources.icon_counter_white
+        Me.btnCounter.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_counter_gray
+        Me.btnCounter.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_counter_azure
+        Me.btnCounter.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnCounter.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnCounter.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnCounter.Name = "btnCounter"
         Me.btnCounter.Size = New System.Drawing.Size(202, 46)
         Me.btnCounter.TabIndex = 5
@@ -204,8 +261,13 @@ Partial Class Form1
         Me.btnInventory.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnInventory.ForeColor = System.Drawing.Color.White
         Me.btnInventory.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnInventory.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnInventory.Location = New System.Drawing.Point(14, 300)
+        Me.btnInventory.Image = Global.DentalClinic.My.Resources.Resources.icon_inventory_white
+        Me.btnInventory.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_inventory_gray
+        Me.btnInventory.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_inventory_azure
+        Me.btnInventory.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnInventory.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnInventory.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnInventory.Name = "btnInventory"
         Me.btnInventory.Size = New System.Drawing.Size(202, 46)
         Me.btnInventory.TabIndex = 7
@@ -225,8 +287,13 @@ Partial Class Form1
         Me.btnServices.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnServices.ForeColor = System.Drawing.Color.White
         Me.btnServices.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnServices.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnServices.Location = New System.Drawing.Point(14, 352)
+        Me.btnServices.Image = Global.DentalClinic.My.Resources.Resources.icon_services_white
+        Me.btnServices.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_services_gray
+        Me.btnServices.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_services_azure
+        Me.btnServices.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnServices.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnServices.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnServices.Name = "btnServices"
         Me.btnServices.Size = New System.Drawing.Size(202, 46)
         Me.btnServices.TabIndex = 8
@@ -246,8 +313,13 @@ Partial Class Form1
         Me.btnDiscounts.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnDiscounts.ForeColor = System.Drawing.Color.White
         Me.btnDiscounts.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnDiscounts.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnDiscounts.Location = New System.Drawing.Point(14, 404)
+        Me.btnDiscounts.Image = Global.DentalClinic.My.Resources.Resources.icon_discounts_white
+        Me.btnDiscounts.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_discounts_gray
+        Me.btnDiscounts.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_discounts_azure
+        Me.btnDiscounts.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnDiscounts.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnDiscounts.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnDiscounts.Name = "btnDiscounts"
         Me.btnDiscounts.Size = New System.Drawing.Size(202, 46)
         Me.btnDiscounts.TabIndex = 9
@@ -267,8 +339,13 @@ Partial Class Form1
         Me.btnUsers.Font = New System.Drawing.Font("Segoe UI Semibold", 12.5!)
         Me.btnUsers.ForeColor = System.Drawing.Color.White
         Me.btnUsers.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
-        Me.btnUsers.TextOffset = New System.Drawing.Point(6, 0)
         Me.btnUsers.Location = New System.Drawing.Point(14, 456)
+        Me.btnUsers.Image = Global.DentalClinic.My.Resources.Resources.icon_users_white
+        Me.btnUsers.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_users_gray
+        Me.btnUsers.CheckedState.Image = Global.DentalClinic.My.Resources.Resources.icon_users_azure
+        Me.btnUsers.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnUsers.ImageOffset = New System.Drawing.Point(8, 0)
+        Me.btnUsers.TextOffset = New System.Drawing.Point(14, 0)
         Me.btnUsers.Name = "btnUsers"
         Me.btnUsers.Size = New System.Drawing.Size(202, 46)
         Me.btnUsers.TabIndex = 10
@@ -353,12 +430,39 @@ Partial Class Form1
         Me.btnLogout.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnLogout.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnLogout.Location = New System.Drawing.Point(14, 700)
+        Me.btnLogout.Image = Global.DentalClinic.My.Resources.Resources.icon_logout_azure
+        Me.btnLogout.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_logout_gray
+        Me.btnLogout.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnLogout.Name = "btnLogout"
         Me.btnLogout.Size = New System.Drawing.Size(202, 42)
         Me.btnLogout.TabIndex = 16
         Me.btnLogout.Text = "Log out"
         Me.btnLogout.BackColor = System.Drawing.Color.Transparent
         Me.btnLogout.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        '
+        'picLogo
+        '
+        Me.picLogo.BackColor = System.Drawing.Color.Transparent
+        Me.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
+        Me.picLogo.Location = New System.Drawing.Point(16, 22)
+        Me.picLogo.Name = "picLogo"
+        Me.picLogo.Size = New System.Drawing.Size(44, 44)
+        Me.picLogo.Image = Global.DentalClinic.My.Resources.Resources.icon_logo
+        Me.picLogo.TabStop = False
+        Me.pnlSide.Controls.Add(Me.picLogo)
+        '
+        'lblTagline
+        '
+        Me.lblTagline.AutoEllipsis = True
+        Me.lblTagline.BackColor = System.Drawing.Color.Transparent
+        Me.lblTagline.UseMnemonic = False
+        Me.lblTagline.Location = New System.Drawing.Point(69, 48)
+        Me.lblTagline.Name = "lblTagline"
+        Me.lblTagline.Size = New System.Drawing.Size(158, 20)
+        Me.lblTagline.Font = New System.Drawing.Font("Segoe UI", 9!)
+        Me.lblTagline.ForeColor = System.Drawing.Color.FromArgb(CType(CType(186, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(253, Byte), Integer))
+        Me.lblTagline.Text = "Clinic management system"
+        Me.pnlSide.Controls.Add(Me.lblTagline)
         '
         'Form1
         '
@@ -385,6 +489,7 @@ Partial Class Form1
     Friend WithEvents pnlContent As System.Windows.Forms.Panel
     Friend WithEvents pnlSide As Guna.UI2.WinForms.Guna2GradientPanel
     Friend WithEvents lblBrand As System.Windows.Forms.Label
+    Friend WithEvents btnDashboard As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnQueue As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnPatients As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnBilling As Guna.UI2.WinForms.Guna2Button
@@ -400,5 +505,9 @@ Partial Class Form1
     Friend WithEvents lblUserName As System.Windows.Forms.Label
     Friend WithEvents lblUserRole As System.Windows.Forms.Label
     Friend WithEvents btnLogout As Guna.UI2.WinForms.Guna2Button
+
+    Friend WithEvents picLogo As System.Windows.Forms.PictureBox
+
+    Friend WithEvents lblTagline As System.Windows.Forms.Label
 
 End Class

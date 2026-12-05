@@ -1,7 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.Globalization
 
-' Admin only: coupons (with a code) and sales (without a code).
+' Admin only: sales (no code), coupons (a code to type) and stubs (printed, each with its own QR code).
 Public Class DiscountsPage
 
     Private selectedId As Integer = 0
@@ -12,6 +12,7 @@ Public Class DiscountsPage
             cboEndTime.Items.Add(TimeText(Date.Today.AddMinutes(minutes)))
         Next
         cboEndTime.Items.Add("11:59 PM")
+        NumberBox.Allow(txtStubs, 0)
         ClearForm()
         LoadDiscounts()
     End Sub
@@ -28,6 +29,8 @@ Public Class DiscountsPage
         Try
             dgvDiscounts.DataSource = DiscountRepository.GetAll()
             dgvDiscounts.Columns("DiscountID").Visible = False
+            dgvDiscounts.Columns("StubCount").Visible = False
+            dgvDiscounts.Columns("Stubs").FillWeight = 130
             dgvDiscounts.Columns("DiscountName").HeaderText = "Name"
             dgvDiscounts.Columns("DiscountPercent").HeaderText = "%"
             dgvDiscounts.Columns("DiscountPercent").DefaultCellStyle.Format = "0.##"
@@ -48,31 +51,66 @@ Public Class DiscountsPage
         End Try
     End Sub
 
+    Private Function StubCount() As Integer
+        Return CInt(Math.Min(NumberBox.Value(txtStubs), Integer.MaxValue))
+    End Function
+
+    ' Returns "" when the form can be saved, otherwise what to fix.
+    Private Function FormProblem(ByVal startsAt As Date, ByVal endsAt As Date?) As String
+        If txtName.Text.Trim() = "" Then Return "Please enter a name."
+        If numPercent.Value <= 0 Then Return "Please enter the discount percent."
+        If endsAt.HasValue AndAlso endsAt.Value <= startsAt Then Return "The end must be after the start."
+        If StubCount() > 0 AndAlso txtCode.Text.Trim() <> "" Then Return "A discount with stubs has no code: each stub has its own. Clear the code, or set the stubs to 0."
+        If StubCount() > StubRepository.MostStubs Then Return "At most " & StubRepository.MostStubs & " stubs per discount."
+        If selectedId <> 0 Then
+            Dim printed As Integer = StubRepository.HighestPrinted(selectedId)
+            If StubCount() < printed Then Return "Stubs up to no. " & printed & " are already printed, so the number of stubs cannot be less than " & printed & "."
+        End If
+        Return ""
+    End Function
+
     Private Sub btnSave_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnSave.Click
         Dim startsAt As Date = Combine(dtpStart.Value, cboStartTime.Text)
         Dim endsAt As Date? = Nothing
         If cboExpiry.Text = "Ends on" Then endsAt = Combine(dtpEnd.Value, cboEndTime.Text)
-
-        Dim problem As String = ""
-        If txtName.Text.Trim() = "" Then
-            problem = "Please enter a name."
-        ElseIf numPercent.Value <= 0 Then
-            problem = "Please enter the discount percent."
-        ElseIf endsAt.HasValue AndAlso endsAt.Value <= startsAt Then
-            problem = "The end must be after the start."
-        End If
-        If problem <> "" Then
-            MessageBox.Show(problem, "Dental Clinic")
-            Return
-        End If
-
         Try
-            DiscountRepository.Save(selectedId, txtName.Text.Trim(), txtCode.Text.Trim(), numPercent.Value, numMinimum.Value, startsAt, endsAt, cboStatus.Text = "Active")
+            Dim problem As String = FormProblem(startsAt, endsAt)
+            If problem <> "" Then
+                MessageBox.Show(problem, "Dental Clinic")
+                Return
+            End If
+            Dim id As Integer = DiscountRepository.Save(selectedId, txtName.Text.Trim(), txtCode.Text.Trim(), numPercent.Value, numMinimum.Value, startsAt, endsAt, cboStatus.Text = "Active")
+            StubRepository.SetStubs(id, StubCount())
             ClearForm()
             LoadDiscounts()
+            If StubRepository.GetStubs(id).Select("Status = 'Not printed'").Length > 0 AndAlso _
+               MessageBox.Show("Saved. Print the stubs now?", "Dental Clinic", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then OpenStubs(id)
         Catch ex As SqlException
             Db.ShowError(ex)
         End Try
+    End Sub
+
+    Private Sub OpenStubs(ByVal id As Integer)
+        Using form As New StubsForm()
+            form.DiscountId = id
+            form.ShowDialog()
+        End Using
+        LoadDiscounts()
+    End Sub
+
+    Private Sub btnStubs_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnStubs.Click
+        If selectedId <> 0 Then OpenStubs(selectedId)
+    End Sub
+
+    ' What kind of discount the form makes, so a sale for everyone is never made by mistake.
+    Private Sub ShowKind(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtCode.TextChanged, txtStubs.TextChanged
+        If StubCount() > 0 Then
+            lblStubsNote.Text = "Stubs: each has its own QR code and works once."
+        ElseIf txtCode.Text.Trim() <> "" Then
+            lblStubsNote.Text = "Coupon: works when the code is typed."
+        Else
+            lblStubsNote.Text = "Sale: no code and no stubs, so it is for everyone."
+        End If
     End Sub
 
     Private Sub cboExpiry_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cboExpiry.SelectedIndexChanged
@@ -106,8 +144,11 @@ Public Class DiscountsPage
             cboEndTime.SelectedItem = TimeText(CDate(row.Cells("EndsAt").Value))
         End If
         cboStatus.SelectedItem = row.Cells("Status").Value.ToString()
+        NumberBox.SetValue(txtStubs, CInt(row.Cells("StubCount").Value))
+        btnStubs.Visible = (CInt(row.Cells("StubCount").Value) > 0)
         lblMode.Text = "Edit discount"
         btnSave.Text = "Save changes"
+        Look.EditStyle(btnSave)
     End Sub
 
     Private Sub ClearForm()
@@ -122,8 +163,12 @@ Public Class DiscountsPage
         dtpEnd.Value = Date.Today
         cboEndTime.SelectedItem = "11:59 PM"
         cboStatus.SelectedItem = "Active"
+        txtStubs.Text = ""
+        btnStubs.Visible = False
+        ShowKind(Nothing, EventArgs.Empty)
         lblMode.Text = "Add a coupon or sale"
         btnSave.Text = "Add discount"
+        Look.AddStyle(btnSave)
     End Sub
 
     Private Sub dgvDiscounts_DataBindingComplete(ByVal sender As System.Object, ByVal e As System.Windows.Forms.DataGridViewBindingCompleteEventArgs) Handles dgvDiscounts.DataBindingComplete

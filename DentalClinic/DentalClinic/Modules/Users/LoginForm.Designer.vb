@@ -154,6 +154,9 @@ Partial Class LoginForm
         Me.btnLogin.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnLogin.ForeColor = System.Drawing.Color.White
         Me.btnLogin.Location = New System.Drawing.Point(34, 318)
+        Me.btnLogin.Image = Global.DentalClinic.My.Resources.Resources.icon_login_white
+        Me.btnLogin.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_login_gray
+        Me.btnLogin.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnLogin.Name = "btnLogin"
         Me.btnLogin.Size = New System.Drawing.Size(292, 42)
         Me.btnLogin.TabIndex = 8

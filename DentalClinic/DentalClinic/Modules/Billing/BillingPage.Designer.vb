@@ -20,10 +20,12 @@ Partial Class BillingPage
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.lblPaid = New System.Windows.Forms.Label()
+        Me.tglPaid = New Guna.UI2.WinForms.Guna2ToggleSwitch()
+        Me.lblUnpaid = New System.Windows.Forms.Label()
         Me.txtSearch = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblTitle = New System.Windows.Forms.Label()
         Me.lblVat = New System.Windows.Forms.Label()
-        Me.cboView = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.pnlEntry = New Guna.UI2.WinForms.Guna2Panel()
         Me.lblMode = New System.Windows.Forms.Label()
         Me.dgvItems = New Guna.UI2.WinForms.Guna2DataGridView()
@@ -37,6 +39,7 @@ Partial Class BillingPage
         Me.lblLess = New System.Windows.Forms.Label()
         Me.lblTotal = New System.Windows.Forms.Label()
         Me.btnPay = New Guna.UI2.WinForms.Guna2Button()
+        Me.btnReceipt = New Guna.UI2.WinForms.Guna2Button()
         Me.dgvBills = New Guna.UI2.WinForms.Guna2DataGridView()
         Me.pnlEntry.SuspendLayout()
         CType(Me.dgvItems, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -64,23 +67,6 @@ Partial Class BillingPage
         Me.lblVat.Name = "lblVat"
         Me.lblVat.TabIndex = 1
         '
-        'cboView
-        '
-        Me.cboView.BorderRadius = 8
-        Me.cboView.BorderColor = System.Drawing.Color.FromArgb(CType(CType(196, Byte), Integer), CType(CType(218, Byte), Integer), CType(CType(238, Byte), Integer))
-        Me.cboView.Font = New System.Drawing.Font("Segoe UI", 10.5!)
-        Me.cboView.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
-        Me.cboView.BackColor = System.Drawing.Color.Transparent
-        Me.cboView.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cboView.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboView.ItemHeight = 30
-        Me.cboView.Location = New System.Drawing.Point(826, 20)
-        Me.cboView.Name = "cboView"
-        Me.cboView.Size = New System.Drawing.Size(200, 36)
-        Me.cboView.TabIndex = 2
-        Me.cboView.Items.AddRange(New Object() {"For billing", "Paid bills"})
-        Me.cboView.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        '
         'pnlEntry
         '
         Me.pnlEntry.Controls.Add(Me.lblMode)
@@ -95,6 +81,7 @@ Partial Class BillingPage
         Me.pnlEntry.Controls.Add(Me.lblLess)
         Me.pnlEntry.Controls.Add(Me.lblTotal)
         Me.pnlEntry.Controls.Add(Me.btnPay)
+        Me.pnlEntry.Controls.Add(Me.btnReceipt)
         Me.pnlEntry.BackColor = System.Drawing.Color.Transparent
         Me.pnlEntry.BorderRadius = 12
         Me.pnlEntry.FillColor = System.Drawing.Color.White
@@ -174,6 +161,9 @@ Partial Class BillingPage
         Me.btnAddItem.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnAddItem.ForeColor = System.Drawing.Color.FromArgb(CType(CType(15, Byte), Integer), CType(CType(40, Byte), Integer), CType(CType(65, Byte), Integer))
         Me.btnAddItem.Location = New System.Drawing.Point(280, 276)
+        Me.btnAddItem.Image = Global.DentalClinic.My.Resources.Resources.icon_add_azure
+        Me.btnAddItem.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_add_gray
+        Me.btnAddItem.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnAddItem.Name = "btnAddItem"
         Me.btnAddItem.Size = New System.Drawing.Size(80, 36)
         Me.btnAddItem.TabIndex = 7
@@ -264,6 +254,25 @@ Partial Class BillingPage
         Me.lblTotal.TabIndex = 14
         Me.lblTotal.Text = "Total"
         '
+        'btnReceipt
+        '
+        Me.btnReceipt.BorderRadius = 8
+        Me.btnReceipt.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(234, Byte), Integer), CType(CType(243, Byte), Integer))
+        Me.btnReceipt.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(130, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(168, Byte), Integer))
+        Me.btnReceipt.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnReceipt.FillColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.btnReceipt.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
+        Me.btnReceipt.ForeColor = System.Drawing.Color.White
+        Me.btnReceipt.Location = New System.Drawing.Point(20, 542)
+        Me.btnReceipt.Image = Global.DentalClinic.My.Resources.Resources.icon_print_white
+        Me.btnReceipt.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_print_gray
+        Me.btnReceipt.ImageOffset = New System.Drawing.Point(-4, 0)
+        Me.btnReceipt.Name = "btnReceipt"
+        Me.btnReceipt.Size = New System.Drawing.Size(340, 42)
+        Me.btnReceipt.Text = "Print receipt"
+        Me.btnReceipt.Visible = False
+        Me.btnReceipt.TabIndex = 16
+        '
         'btnPay
         '
         Me.btnPay.BorderRadius = 8
@@ -274,10 +283,13 @@ Partial Class BillingPage
         Me.btnPay.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
         Me.btnPay.ForeColor = System.Drawing.Color.White
         Me.btnPay.Location = New System.Drawing.Point(20, 542)
+        Me.btnPay.Image = Global.DentalClinic.My.Resources.Resources.icon_check_white
+        Me.btnPay.DisabledState.Image = Global.DentalClinic.My.Resources.Resources.icon_check_gray
+        Me.btnPay.ImageOffset = New System.Drawing.Point(-4, 0)
         Me.btnPay.Name = "btnPay"
         Me.btnPay.Size = New System.Drawing.Size(340, 42)
         Me.btnPay.TabIndex = 15
-        Me.btnPay.Text = "Mark as paid"
+        Me.btnPay.Text = "Receive payment"
         '
         'dgvBills
         '
@@ -324,15 +336,60 @@ Partial Class BillingPage
         Me.txtSearch.PlaceholderText = "Search bills"
         Me.txtSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         '
+        'lblUnpaid
+        '
+        Me.lblUnpaid.BackColor = System.Drawing.Color.Transparent
+        Me.lblUnpaid.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblUnpaid.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
+        Me.lblUnpaid.ForeColor = System.Drawing.Color.FromArgb(CType(CType(76, Byte), Integer), CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer))
+        Me.lblUnpaid.Location = New System.Drawing.Point(824, 26)
+        Me.lblUnpaid.Name = "lblUnpaid"
+        Me.lblUnpaid.Size = New System.Drawing.Size(78, 24)
+        Me.lblUnpaid.Text = "For billing"
+        Me.lblUnpaid.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.lblUnpaid.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        '
+        'tglPaid
+        '
+        Me.tglPaid.Animated = True
+        Me.tglPaid.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.tglPaid.CheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPaid.CheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPaid.CheckedState.InnerBorderColor = System.Drawing.Color.White
+        Me.tglPaid.CheckedState.InnerColor = System.Drawing.Color.White
+        Me.tglPaid.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPaid.UncheckedState.FillColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(120, Byte), Integer), CType(CType(212, Byte), Integer))
+        Me.tglPaid.UncheckedState.InnerBorderColor = System.Drawing.Color.White
+        Me.tglPaid.UncheckedState.InnerColor = System.Drawing.Color.White
+        Me.tglPaid.Location = New System.Drawing.Point(910, 27)
+        Me.tglPaid.Name = "tglPaid"
+        Me.tglPaid.Size = New System.Drawing.Size(44, 22)
+        Me.tglPaid.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        '
+        'lblPaid
+        '
+        Me.lblPaid.BackColor = System.Drawing.Color.Transparent
+        Me.lblPaid.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.lblPaid.Font = New System.Drawing.Font("Segoe UI Semibold", 10.5!)
+        Me.lblPaid.ForeColor = System.Drawing.Color.FromArgb(CType(CType(76, Byte), Integer), CType(CType(99, Byte), Integer), CType(CType(122, Byte), Integer))
+        Me.lblPaid.Location = New System.Drawing.Point(960, 26)
+        Me.lblPaid.Name = "lblPaid"
+        Me.lblPaid.Size = New System.Drawing.Size(76, 24)
+        Me.lblPaid.Text = "Paid bills"
+        Me.lblPaid.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.lblPaid.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        '
         'BillingPage
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(7.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(240, Byte), Integer), CType(CType(248, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Controls.Add(Me.lblPaid)
+        Me.Controls.Add(Me.tglPaid)
+        Me.Controls.Add(Me.lblUnpaid)
         Me.Controls.Add(Me.txtSearch)
         Me.Controls.Add(Me.lblTitle)
         Me.Controls.Add(Me.lblVat)
-        Me.Controls.Add(Me.cboView)
         Me.Controls.Add(Me.pnlEntry)
         Me.Controls.Add(Me.dgvBills)
         Me.Font = New System.Drawing.Font("Segoe UI", 9!)
@@ -348,7 +405,6 @@ Partial Class BillingPage
     End Sub
     Friend WithEvents lblTitle As System.Windows.Forms.Label
     Friend WithEvents lblVat As System.Windows.Forms.Label
-    Friend WithEvents cboView As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents pnlEntry As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents lblMode As System.Windows.Forms.Label
     Friend WithEvents dgvItems As Guna.UI2.WinForms.Guna2DataGridView
@@ -362,8 +418,15 @@ Partial Class BillingPage
     Friend WithEvents lblLess As System.Windows.Forms.Label
     Friend WithEvents lblTotal As System.Windows.Forms.Label
     Friend WithEvents btnPay As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents btnReceipt As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents dgvBills As Guna.UI2.WinForms.Guna2DataGridView
 
     Friend WithEvents txtSearch As Guna.UI2.WinForms.Guna2TextBox
+
+    Friend WithEvents lblUnpaid As System.Windows.Forms.Label
+
+    Friend WithEvents tglPaid As Guna.UI2.WinForms.Guna2ToggleSwitch
+
+    Friend WithEvents lblPaid As System.Windows.Forms.Label
 
 End Class
